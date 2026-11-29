@@ -273,7 +273,6 @@ function Prizes() {
   return (
     <>
       <TabTitle>Ödüller</TabTitle>
-      <p className="mt-4 leading-relaxed text-slate-700 dark:text-slate-300">İlk üç dereceye kupa verilir. {competition.prizeNote}</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {competition.prizes.map((prize) => (
           <figure key={prize.place} className="border border-slate-200 dark:border-white/10">
