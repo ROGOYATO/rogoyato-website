@@ -140,7 +140,6 @@ export const lineRobotCompetition = {
     { label: 'E-posta', value: 'rogoyato@gmail.com', href: 'mailto:rogoyato@gmail.com' },
     { label: 'Instagram', value: '@eturogoyato', href: 'https://www.instagram.com/eturogoyato/' },
   ],
-  prizeNote: 'Kupalar, ödül sponsorumuz Westonya tarafından çok renkli 3B baskıyla üretilmektedir.',
   // The Materials tab: what a robot needs and what helps on the day.
   // Links go to Elektronikport, where the training's kit was bought.
   requiredMaterials: [
