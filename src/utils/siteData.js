@@ -1,3 +1,5 @@
+import { lineRobotCompetition } from './lineRobotCompetition.js'
+
 export const events = [
   {
     id: 'cizgi-izleyen-robot-yarismasi-2026',
@@ -14,11 +16,7 @@ export const events = [
       'Yarış günü sabah teknik danışma ve pistler kurulduktan sonra deneme sürüşleriyle başladı. Sıralama turlarında robotlar gerçek boyutunda basılmış Kolay (5,8 m), Orta (8,7 m) ve Zor (9,8 m) parkurlarda yarıştı; her robotun her parkurda üç deneme hakkı vardı ve en iyi denemesi sayıldı. Sıralama, üç parkurun sürelerinin toplamına göre yapıldı.',
       'Birinci sarhoş üç parkuru da bitirerek toplam 66,9 saniye aldı; Bal-istik Füze üç parkuru da bitirerek 157 saniyeyle ikinci, JetBot 678,7 saniyeyle üçüncü oldu. Dereceye girenlere ödül sponsorumuz Westonya’nın 3B baskı kupaları verildi.',
     ],
-    results: [
-      { place: 1, name: 'sarhoş', total: '66,9 sn', detail: 'Kolay 15,7 · Orta 23,3 · Zor 28 (üçünü de bitirdi)' },
-      { place: 2, name: 'Bal-istik Füze', total: '157 sn', detail: 'Kolay 42,8 · Orta 56,6 · Zor 57,6 (üçünü de bitirdi)' },
-      { place: 3, name: 'JetBot', total: '678,7 sn', detail: 'Kolay 222,6 · Orta 224,9 · Zor 231,2 (parkurları bitiremedi; ilerleme %14,5 · %12,6 · %67,3)' },
-    ],
+    results: lineRobotCompetition.results,
     coverImage: 'events/2026-11-28-cizgi-izleyen-robot/cover.webp',
     galleryImages: [
       'events/2026-11-28-cizgi-izleyen-robot/gallery-01.webp',

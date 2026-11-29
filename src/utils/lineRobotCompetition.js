@@ -5,16 +5,17 @@ export const lineRobotCompetition = {
   attemptSeconds: 120,
   title: 'Çizgi İzleyen Robot Yarışması',
   path: '/yarisma/cizgi-izleyen-robot',
-  // When the races start (Türkiye time); the countdown runs to it.
-  raceStart: '2026-11-28T15:00:00+03:00',
-  // The Google Form for entries (its public address, not the editor's);
-  // null hides the button.
-  applicationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdbGE_kz49O-7NB6Itwbb_Dg7QBzfOQPOIW9etBSXWs1IlyqQ/viewform',
   edition: '2026 Güz',
   organizer: 'TOBB ETÜ Robotik ve Gömülü Yazılım Topluluğu (ROGOYATO)',
   sponsor: 'Westonya',
   summary:
-    'Tek başına ya da en fazla üç kişilik takımlar hâlinde, kendi kurulan çizgi izleyen robotlarla parkurda yarışılan ödüllü yarışma. Robotlar katılımcıların kendi zamanlarında hazırlanır; yarış günü tamamlanmış robotla gelinir.',
+    'Tek başına ya da en fazla üç kişilik takımlar hâlinde, kendi kurulan çizgi izleyen robotlarla Kolay, Orta ve Zor parkurlarda yarışılan ödüllü yarışma 28 Kasım 2026’da yapıldı. Birinciliği, üç parkuru da bitirerek toplam 66,9 saniye alan sarhoş kazandı.',
+  // The podium: each track's best attempt and the total the ranking went by.
+  results: [
+    { place: 1, name: 'sarhoş', total: '66,9 sn', detail: 'Kolay 15,7 · Orta 23,3 · Zor 28 (üçünü de bitirdi)' },
+    { place: 2, name: 'Bal-istik Füze', total: '157 sn', detail: 'Kolay 42,8 · Orta 56,6 · Zor 57,6 (üçünü de bitirdi)' },
+    { place: 3, name: 'JetBot', total: '678,7 sn', detail: 'Kolay 222,6 · Orta 224,9 · Zor 231,2 (parkurları bitiremedi; ilerleme %14,5 · %12,6 · %67,3)' },
+  ],
   facts: [
     { label: 'Hazırlık', value: 'Yarış gününe kadar', detail: 'Katılımcıların kendi zamanında' },
     { label: 'Yarış günü', value: '28 Kasım 2026 Cumartesi', detail: 'Sıralama turları 15:00’te' },
@@ -125,7 +126,6 @@ export const lineRobotCompetition = {
     { place: 3, title: 'Üçüncülük', trophy: 'Microbot', image: 'yarisma/cizgi-izleyen-robot/kupa-microbot.webp' },
   ],
   faq: [
-    { q: 'Nasıl başvururum?', a: 'Başvurular Google Form üzerinden alınır; bu sayfanın üstündeki “Başvuru formu” butonundan forma ulaşabilirsin. Takımlarda formu bir kişi, takım adına doldurur.' },
     { q: 'Arduino Eğitimi’ne katılmadım, katılabilir miyim?', a: 'Evet, yarışma herkese açık ve herkes aynı sıralamada yarışır. Robot, Malzemeler bölümündeki parçalarla ya da eşdeğerleriyle kurulur.' },
     { q: 'Takım olarak katılabilir miyim?', a: 'Evet. Tek başına ya da en fazla üç kişilik bir takımla katılabilirsin; bir kişi yalnızca bir takımda yer alabilir.' },
     { q: 'Robotu nerede ve ne zaman yapacağım?', a: 'Robotunu yarış gününe kadar kendi zamanında, istediğin yerde hazırlarsın. Yarış gününe tamamlanmış robotla gelinir; robotlar yarış günü sıfırdan yapılmaz.' },

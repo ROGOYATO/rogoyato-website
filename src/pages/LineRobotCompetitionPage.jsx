@@ -33,30 +33,26 @@ function General() {
     ['Yarış günü', '28 Kasım 2026 Cumartesi'],
     ['Yer', 'TOBB ETÜ, ST-1 (Sosyal Tesisler Binası)'],
     ['İkram', 'Çay ve kahve'],
-    ['Parkur', 'Duyurulacak'],
+    ['Parkurlar', 'Kolay 5,8 m, Orta 8,7 m, Zor 9,8 m'],
     ['Katılım', 'Herkese açık; bireysel ya da en fazla 3 kişilik takım'],
     ['Robot hazırlığı', 'Yarış gününe kadar, katılımcıların kendi zamanında'],
-    ['Teknik danışma', '28 Kasım, 10:00–14:45, yarış alanında'],
-    ['Sıralama turları', '28 Kasım, 15:00'],
-    [
-      'Başvuru',
-      competition.applicationUrl ? (
-        <>
-          Google Form ile:{' '}
-          <a href={competition.applicationUrl} target="_blank" rel="noreferrer" className="font-semibold text-sky-700 underline underline-offset-2 hover:text-sky-900 dark:text-sky-300 dark:hover:text-sky-200">
-            başvuru formu
-          </a>
-        </>
-      ) : (
-        'Google Form ile; bağlantı yakında bu sayfada paylaşılacak'
-      ),
-    ],
     ['Ödül sponsoru', competition.sponsor],
   ]
   return (
     <>
       <TabTitle>Genel Bilgi</TabTitle>
       <p className="mt-4 leading-relaxed text-slate-700 dark:text-slate-300">{competition.summary}</p>
+      <h3 className="mt-6 font-semibold text-slate-900 dark:text-white">Sonuçlar</h3>
+      <ol className="mt-3 grid gap-3 sm:grid-cols-3">
+        {competition.results.map((result) => (
+          <li key={result.place} className="border border-slate-200 p-4 dark:border-white/10">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{result.place}.</p>
+            <p className="mt-1 font-heading text-xl text-slate-900 dark:text-white">{result.name}</p>
+            <p className="mt-1 text-lg font-semibold text-slate-900 dark:text-white">{result.total}</p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{result.detail}</p>
+          </li>
+        ))}
+      </ol>
       <table className="mt-6 w-full text-sm">
         <tbody>
           {rows.map(([label, value]) => (
@@ -69,13 +65,6 @@ function General() {
           ))}
         </tbody>
       </table>
-      <div className="mt-6 border-l-4 border-slate-800 bg-slate-50 px-5 py-4 text-sm leading-relaxed text-slate-700 dark:border-white/50 dark:bg-white/5 dark:text-slate-300">
-        <p className="font-semibold text-slate-900 dark:text-white">Önemli</p>
-        <p className="mt-1">
-          Robotlar yarış gününden önce, katılımcıların kendi zamanında hazırlanır; yarış gününe tamamlanmış robotla gelinir. Yarış günü 10:00–14:45 arasında eğitmenlere teknik sorular sorulabilir; pistler kurulduktan sonra deneme sürüşü de yapılabilir. Eğitmenler kod
-          yazmaz, taktik vermez.
-        </p>
-      </div>
     </>
   )
 }
@@ -385,14 +374,7 @@ export default function LineRobotCompetitionPage() {
             </h1>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">28 Kasım 2026 Cumartesi · ST-1 · Bireysel veya en fazla 3 kişilik takım</p>
           </div>
-          {/* The entry form, once it is out. */}
-          {competition.applicationUrl ? (
-            <a href={competition.applicationUrl} target="_blank" rel="noopener noreferrer" className="w-full shrink-0 rounded-md bg-slate-900 px-5 py-2.5 text-center text-sm font-semibold sm:w-auto text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 print:hidden">
-              Başvuru formu
-            </a>
-          ) : (
-            <p className="shrink-0 rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-600 dark:border-white/20 dark:text-slate-300 print:hidden">Başvuru formu yakında</p>
-          )}
+          <p className="shrink-0 rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-600 dark:border-white/20 dark:text-slate-300">Yarışma tamamlandı</p>
         </div>
       </header>
 
