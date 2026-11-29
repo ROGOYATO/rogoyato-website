@@ -200,8 +200,40 @@ export default function EventDetailPage() {
         </section>
       ) : null}
 
+      {event.results && event.results.length ? (
+        <section className="rounded-2xl border border-slate-200/80 bg-white/90 p-5 dark:border-white/10 dark:bg-zinc-900/70 sm:p-6">
+          <h2 className="font-heading text-2xl text-slate-900 dark:text-white">Dereceler</h2>
+          <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+            {event.results.map((result) => (
+              <li key={result.place} className="rounded-xl border border-slate-200 p-4 dark:border-white/10">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{result.place}.</p>
+                <p className="mt-1 font-heading text-xl text-slate-900 dark:text-white">{result.name}</p>
+                <p className="mt-1 text-lg font-semibold text-cyan-800 dark:text-cyan-200">{result.total}</p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{result.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
       {event.galleryImages && event.galleryImages.length ? (
         <EventGalleryCarousel images={event.galleryImages} title={event.title} />
+      ) : null}
+
+      {event.videos && event.videos.length ? (
+        <section className="rounded-2xl border border-slate-200/80 bg-white/90 p-5 dark:border-white/10 dark:bg-zinc-900/70 sm:p-6">
+          <h2 className="font-heading text-2xl text-slate-900 dark:text-white">Videolar</h2>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {event.videos.map((video) => (
+              <figure key={video.src}>
+                <video controls playsInline preload="none" poster={`${publicBase}${video.poster}`} className="aspect-video w-full rounded-xl bg-black object-contain">
+                  <source src={`${publicBase}${video.src}`} type="video/mp4" />
+                </video>
+                <figcaption className="mt-2 text-sm text-slate-600 dark:text-slate-300">{video.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
       ) : null}
 
       {event.requiresApplication && event.status !== 'closed' ? (
