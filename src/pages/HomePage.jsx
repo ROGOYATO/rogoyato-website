@@ -84,14 +84,14 @@ export default function HomePage() {
           })}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-amber-300">Ödüllü yarışma · 28 Kasım 2026</span>
+          <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-amber-300">Yarışma yapıldı · 28 Kasım 2026</span>
           <span className="mt-1 block font-hero text-2xl font-bold">{lineRobotCompetition.title}</span>
           <span className="mt-1 block text-sm leading-relaxed text-slate-300">
-            Herkese açık: kendi kurulan robotlarla, tek başına ya da en fazla üç kişilik takımlarla yarışılıyor. İlk üç dereceye Westonya kupaları.
+            Birinci {lineRobotCompetition.results[0].name} ({lineRobotCompetition.results[0].total}), ikinci {lineRobotCompetition.results[1].name}, üçüncü {lineRobotCompetition.results[2].name}. Sonuçlar ve parkurlar yarışma sayfasında.
           </span>
         </span>
         <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-950 transition group-hover:gap-3 sm:self-center">
-          Yarışma sayfası
+          Sonuçlar
           <ArrowRight size={16} />
         </span>
       </Link>
