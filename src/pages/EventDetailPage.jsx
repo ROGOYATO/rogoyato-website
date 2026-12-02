@@ -67,7 +67,7 @@ function EventGalleryCarousel({ images, title }) {
                 <img
                   src={`${publicBase}${imagePath}`}
                   alt={`${title} görseli`}
-                  className="aspect-4/3 w-full rounded-2xl object-cover object-center"
+                  className="aspect-4/3 w-full rounded-2xl bg-slate-100 object-contain object-center dark:bg-white/5"
                   loading="lazy"
                 />
               </div>
@@ -223,7 +223,7 @@ export default function EventDetailPage() {
       {event.videos && event.videos.length ? (
         <section className="rounded-2xl border border-slate-200/80 bg-white/90 p-5 dark:border-white/10 dark:bg-zinc-900/70 sm:p-6">
           <h2 className="font-heading text-2xl text-slate-900 dark:text-white">Videolar</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {event.videos.map((video) => (
               <figure key={video.src}>
                 <video controls playsInline preload="none" poster={`${publicBase}${video.poster}`} className="aspect-video w-full rounded-xl bg-black object-contain">
