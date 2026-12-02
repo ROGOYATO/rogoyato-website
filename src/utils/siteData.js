@@ -26,9 +26,9 @@ export const events = [
       'events/2026-11-28-cizgi-izleyen-robot/gallery-05.webp',
       'events/2026-11-28-cizgi-izleyen-robot/gallery-06.webp',
       'events/2026-11-28-cizgi-izleyen-robot/gallery-07.webp',
-      'events/2026-11-28-cizgi-izleyen-robot/gallery-08.webp',
-      'events/2026-11-28-cizgi-izleyen-robot/gallery-09.webp',
-      'events/2026-11-28-cizgi-izleyen-robot/gallery-10.webp',
+      { src: 'events/2026-11-28-cizgi-izleyen-robot/gallery-08.webp', caption: 'Birincilik: sarhoş' },
+      { src: 'events/2026-11-28-cizgi-izleyen-robot/gallery-09.webp', caption: 'İkincilik: Bal-istik Füze' },
+      { src: 'events/2026-11-28-cizgi-izleyen-robot/gallery-10.webp', caption: 'Üçüncülük: JetBot' },
     ],
     videos: [
       { src: 'events/2026-11-28-cizgi-izleyen-robot/video-kolay.mp4', poster: 'events/2026-11-28-cizgi-izleyen-robot/video-kolay.webp', caption: 'Kolay parkurda bir deneme' },

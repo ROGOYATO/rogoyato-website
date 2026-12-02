@@ -62,16 +62,21 @@ function EventGalleryCarousel({ images, title }) {
 
         <div className="overflow-hidden rounded-2xl" ref={emblaRef}>
           <div className="-ml-3 flex">
-            {images.map((imagePath) => (
-              <div key={imagePath} className="min-w-0 flex-[0_0_100%] pl-3">
-                <img
-                  src={`${publicBase}${imagePath}`}
-                  alt={`${title} görseli`}
-                  className="aspect-4/3 w-full rounded-2xl bg-slate-100 object-contain object-center dark:bg-white/5"
-                  loading="lazy"
-                />
-              </div>
-            ))}
+            {/* An image is its path, or { src, caption } */}
+            {images.map((image) => {
+              const { src, caption } = typeof image === 'string' ? { src: image } : image
+              return (
+                <figure key={src} className="min-w-0 flex-[0_0_100%] pl-3">
+                  <img
+                    src={`${publicBase}${src}`}
+                    alt={caption ?? `${title} görseli`}
+                    className="aspect-4/3 w-full rounded-2xl bg-slate-100 object-contain object-center dark:bg-white/5"
+                    loading="lazy"
+                  />
+                  {caption ? <figcaption className="mt-2 text-center text-sm text-slate-600 dark:text-slate-300">{caption}</figcaption> : null}
+                </figure>
+              )
+            })}
           </div>
         </div>
       </div>
