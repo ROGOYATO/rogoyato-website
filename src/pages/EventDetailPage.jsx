@@ -62,16 +62,21 @@ function EventGalleryCarousel({ images, title }) {
 
         <div className="overflow-hidden rounded-2xl" ref={emblaRef}>
           <div className="-ml-3 flex">
-            {images.map((imagePath) => (
-              <div key={imagePath} className="min-w-0 flex-[0_0_100%] pl-3">
-                <img
-                  src={`${publicBase}${imagePath}`}
-                  alt={`${title} görseli`}
-                  className="aspect-4/3 w-full rounded-2xl object-cover object-center"
-                  loading="lazy"
-                />
-              </div>
-            ))}
+            {/* An image is its path, or { src, caption } */}
+            {images.map((image) => {
+              const { src, caption } = typeof image === 'string' ? { src: image } : image
+              return (
+                <figure key={src} className="min-w-0 flex-[0_0_100%] pl-3">
+                  <img
+                    src={`${publicBase}${src}`}
+                    alt={caption ?? `${title} görseli`}
+                    className="aspect-4/3 w-full rounded-2xl bg-slate-100 object-contain object-center dark:bg-white/5"
+                    loading="lazy"
+                  />
+                  {caption ? <figcaption className="mt-2 text-center text-sm text-slate-600 dark:text-slate-300">{caption}</figcaption> : null}
+                </figure>
+              )
+            })}
           </div>
         </div>
       </div>
@@ -223,7 +228,7 @@ export default function EventDetailPage() {
       {event.videos && event.videos.length ? (
         <section className="rounded-2xl border border-slate-200/80 bg-white/90 p-5 dark:border-white/10 dark:bg-zinc-900/70 sm:p-6">
           <h2 className="font-heading text-2xl text-slate-900 dark:text-white">Videolar</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {event.videos.map((video) => (
               <figure key={video.src}>
                 <video controls playsInline preload="none" poster={`${publicBase}${video.poster}`} className="aspect-video w-full rounded-xl bg-black object-contain">

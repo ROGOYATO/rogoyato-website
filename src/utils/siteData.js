@@ -25,11 +25,16 @@ export const events = [
       'events/2026-11-28-cizgi-izleyen-robot/gallery-04.webp',
       'events/2026-11-28-cizgi-izleyen-robot/gallery-05.webp',
       'events/2026-11-28-cizgi-izleyen-robot/gallery-06.webp',
+      'events/2026-11-28-cizgi-izleyen-robot/gallery-07.webp',
+      { src: 'events/2026-11-28-cizgi-izleyen-robot/gallery-08.webp', caption: 'Birincilik: sarhoş' },
+      { src: 'events/2026-11-28-cizgi-izleyen-robot/gallery-09.webp', caption: 'İkincilik: Bal-istik Füze' },
+      { src: 'events/2026-11-28-cizgi-izleyen-robot/gallery-10.webp', caption: 'Üçüncülük: JetBot' },
     ],
     videos: [
       { src: 'events/2026-11-28-cizgi-izleyen-robot/video-kolay.mp4', poster: 'events/2026-11-28-cizgi-izleyen-robot/video-kolay.webp', caption: 'Kolay parkurda bir deneme' },
       { src: 'events/2026-11-28-cizgi-izleyen-robot/video-orta.mp4', poster: 'events/2026-11-28-cizgi-izleyen-robot/video-orta.webp', caption: 'Orta parkurda bir deneme' },
       { src: 'events/2026-11-28-cizgi-izleyen-robot/video-zor.mp4', poster: 'events/2026-11-28-cizgi-izleyen-robot/video-zor.webp', caption: 'Zor parkurda bir deneme' },
+      { src: 'events/2026-11-28-cizgi-izleyen-robot/video-anlar.mp4', poster: 'events/2026-11-28-cizgi-izleyen-robot/video-anlar.webp', caption: 'Yarış gününden anlar' },
     ],
     agenda: [
       'Yarış gününe kadar: Robotların hazırlanması (katılımcıların kendi zamanında)',
