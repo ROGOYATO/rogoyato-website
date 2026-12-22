@@ -202,12 +202,12 @@ export const competitionHighlights = [
   {
     id: 'udham-fikir-yerkon-2026',
     year: '2026',
-    title: 'UDHAM Fikir Yarışması | YERKON',
+    title: 'UDHAM Ar-Ge Fikir Yarışması | YERKON',
     result: 'Mansiyon Ödülü',
     badge: 'Mansiyon',
     stage: 'Mansiyon ödülü kazanıldı',
     detail:
-      'YERKON takımımız, GNSS’e alternatif karasal konumlandırma sistemi projesi YERKON ile UDHAM Fikir Yarışması’nda mansiyon ödülü aldı.',
+      'YERKON takımımız, Ulaştırma ve Altyapı Bakanlığı Ulaştırma, Denizcilik ve Haberleşme Araştırmaları Merkezi Başkanlığı’nın (UDHAM) düzenlediği Ulaşan ve Erişen Türkiye 2053 Üniversiteler Arası Ar-Ge Fikir Yarışması’nda, GNSS’e alternatif karasal konumlandırma sistemi projesi YERKON ile mansiyon ödülü aldı.',
   },
   {
     id: 'teknofest-canbot-2025',
