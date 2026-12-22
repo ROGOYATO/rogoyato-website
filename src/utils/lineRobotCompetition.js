@@ -14,7 +14,7 @@ export const lineRobotCompetition = {
   results: [
     { place: 1, name: 'sarhoş', total: '66,9 sn', detail: 'Kolay 15,7 · Orta 23,3 · Zor 28 (üçünü de bitirdi)' },
     { place: 2, name: 'Bal-istik Füze', total: '157 sn', detail: 'Kolay 42,8 · Orta 56,6 · Zor 57,6 (üçünü de bitirdi)' },
-    { place: 3, name: 'JetBot', total: '678,7 sn', detail: 'Kolay 222,6 · Orta 224,9 · Zor 231,2 (parkurları bitiremedi; ilerleme %14,5 · %12,6 · %7,3)' },
+    { place: 3, name: 'JetBot', total: '678,7 sn', detail: 'Kolay 222,6 · Orta 224,9 · Zor 231,2' },
   ],
   facts: [
     { label: 'Hazırlık', value: 'Yarış gününe kadar', detail: 'Katılımcıların kendi zamanında' },
