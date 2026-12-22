@@ -200,6 +200,16 @@ export const events = [
 
 export const competitionHighlights = [
   {
+    id: 'udham-fikir-yerkon-2026',
+    year: '2026',
+    title: 'UDHAM Ar-Ge Fikir Yarışması | YERKON',
+    result: 'Mansiyon Ödülü',
+    badge: 'Mansiyon',
+    stage: 'Mansiyon ödülü kazanıldı',
+    detail:
+      'YERKON takımımız, Ulaştırma ve Altyapı Bakanlığı Ulaştırma, Denizcilik ve Haberleşme Araştırmaları Merkezi Başkanlığı’nın (UDHAM) düzenlediği Ulaşan ve Erişen Türkiye 2053 Üniversiteler Arası Ar-Ge Fikir Yarışması’nda, GNSS’e alternatif karasal konumlandırma sistemi projesi YERKON ile mansiyon ödülü aldı.',
+  },
+  {
     id: 'teknofest-canbot-2025',
     year: '2026',
     title: 'TEKNOFEST Akıllı Ulaşım | CanBot',
@@ -218,16 +228,6 @@ export const competitionHighlights = [
     stage: 'Analiz ve modelleme çıktıları tamamlandı',
     detail:
       'Görüntü işleme ve yapay zeka tabanlı yaklaşım ile şerit ihlali tespiti üzerine çalışan ekibimiz, ilk fazda ölçülebilir bir teknik çıktı seti ortaya koydu. Proje, veri işleme ve karar desteği hatlarında geliştirme ivmesini koruyor.',
-  },
-  {
-    id: 'teknofest-smartindustry-2025',
-    year: '2026',
-    title: 'TEKNOFEST Sanayide Dijital Teknoloji | TOBB SmartIndustry',
-    result: 'Proje Detay Raporu',
-    score: '87.33',
-    stage: 'Video yükleme aşamasına geçiş hakkı kazanıldı',
-    detail:
-      'TOBB SmartIndustry takımımız, sanayide verimlilik odaklı otonom yük taşıma yaklaşımıyla proje detay raporu aşamasında yüksek puan elde etti. Teknik doğrulama ve sistem entegrasyonu başlıklarında güçlü bir sunum yapıldı.',
   },
 ]
 

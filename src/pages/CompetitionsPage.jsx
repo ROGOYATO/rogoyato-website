@@ -171,7 +171,15 @@ export default function CompetitionsPage() {
                   transition={{ type: 'spring', stiffness: 210, damping: 18 }}
                   className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border border-cyan-300/55 bg-cyan-200/30 shadow-[0_0_0_8px_rgba(255,255,255,0.75)] transform-3d dark:border-cyan-300/35 dark:bg-cyan-400/10 dark:shadow-[0_0_0_8px_rgba(24,24,27,0.55)]"
                 >
-                  <AnimatedMetricValue value={item.score} className="font-heading text-3xl text-cyan-800 dark:text-cyan-200" />
+                  {/* an award without a score shows its name instead */}
+                  {item.score ? (
+                    <AnimatedMetricValue value={item.score} className="font-heading text-3xl text-cyan-800 dark:text-cyan-200" />
+                  ) : (
+                    <span className="flex flex-col items-center gap-1 text-cyan-800 dark:text-cyan-200">
+                      <Award size={22} />
+                      <span className="font-heading text-base leading-tight">{item.badge}</span>
+                    </span>
+                  )}
                 </motion.div>
 
                 <p className="mt-3 text-xs uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">{item.year} • {item.result}</p>
