@@ -14,7 +14,7 @@ export const lineRobotCompetition = {
   results: [
     { place: 1, name: 'sarhoş', total: '66,9 sn', detail: 'Kolay 15,7 · Orta 23,3 · Zor 28 (üçünü de bitirdi)' },
     { place: 2, name: 'Bal-istik Füze', total: '157 sn', detail: 'Kolay 42,8 · Orta 56,6 · Zor 57,6 (üçünü de bitirdi)' },
-    { place: 3, name: 'JetBot', total: '678,7 sn', detail: 'Kolay 222,6 · Orta 224,9 · Zor 231,2 (parkurları bitiremedi; ilerleme %14,5 · %12,6 · %67,3)' },
+    { place: 3, name: 'JetBot', total: '678,7 sn', detail: 'Kolay 222,6 · Orta 224,9 · Zor 231,2 (parkurları bitiremedi; ilerleme %14,5 · %12,6 · %7,3)' },
   ],
   facts: [
     { label: 'Hazırlık', value: 'Yarış gününe kadar', detail: 'Katılımcıların kendi zamanında' },
@@ -137,7 +137,7 @@ export const lineRobotCompetition = {
     { q: 'Sıralama nasıl belirlenir?', a: 'Her parkurda üç deneme hakkın var ve en iyisi sayılır. Bitirdiğin parkurda süren sayılır; bitiremediğin parkurda 120 + 120 × (1 − ilerleme oranı) saniye sayılır, yani 120 ile 240 saniye arası: ne kadar ilerlersen o kadar az. Bütün parkurların süreleri toplanır, toplamı en az olan birinci olur. Şartnamenin 5. maddesinde örnek bir hesap var. Final yapılmaz; ilk üçe kupa verilir.' },
   ],
   contact: [
-    { label: 'E-posta', value: 'rogoyato@gmail.com', href: 'mailto:rogoyato@gmail.com' },
+    { label: 'E-posta', value: 'eturogoyato@gmail.com', href: 'mailto:eturogoyato@gmail.com' },
     { label: 'Instagram', value: '@eturogoyato', href: 'https://www.instagram.com/eturogoyato/' },
   ],
   // The Materials tab: what a robot needs and what helps on the day.

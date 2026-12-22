@@ -64,11 +64,11 @@ function App() {
           <div className="flex flex-col gap-1.5">
             <p className="font-medium">ROGOYATO • TOBB ETÜ Robotik ve Gömülü Yazılım Topluluğu</p>
             <a
-              href="mailto:rogoyato@gmail.com"
+              href="mailto:eturogoyato@gmail.com"
               className="inline-flex items-center gap-1.5 text-slate-500 transition-colors hover:text-cyan-600 dark:text-slate-400 dark:hover:text-cyan-400 w-fit"
             >
               <Mail size={14} />
-              rogoyato@gmail.com
+              eturogoyato@gmail.com
             </a>
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:justify-end">
