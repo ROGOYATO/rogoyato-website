@@ -308,7 +308,7 @@ export const trainingRoadmap = [
   },
   {
     term: '2026-2027 Bahar',
-    title: 'IoT Eğitimi',
+    title: '3 Boyutlu Yazıcı Eğitimi',
     status: 'Planlandı',
   },
 ]
