@@ -218,7 +218,6 @@ export default function EventDetailPage() {
               </li>
             ))}
           </ol>
-          {event.resultsNote ? <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{event.resultsNote}</p> : null}
         </section>
       ) : null}
 

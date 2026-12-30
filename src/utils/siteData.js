@@ -17,7 +17,6 @@ export const events = [
       'Birinci sarhoş üç parkuru da bitirerek toplam 66,9 saniye aldı; Bal-istik Füze üç parkuru da bitirerek 157 saniyeyle ikinci, JetBot 678,7 saniyeyle üçüncü oldu. Dereceye girenlere ödül sponsorumuz Westonya’nın 3B baskı kupaları verildi.',
     ],
     results: lineRobotCompetition.results,
-    resultsNote: lineRobotCompetition.resultsNote,
     coverImage: 'events/2026-11-28-cizgi-izleyen-robot/cover.webp',
     galleryImages: [
       'events/2026-11-28-cizgi-izleyen-robot/gallery-01.webp',

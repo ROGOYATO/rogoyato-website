@@ -16,7 +16,6 @@ export const lineRobotCompetition = {
     { place: 2, name: 'Bal-istik Füze', total: '157 sn', detail: 'Kolay 42,8 · Orta 56,6 · Zor 57,6 (üçünü de bitirdi)' },
     { place: 3, name: 'JetBot', total: '678,7 sn', detail: 'Kolay 222,6 · Orta 224,9 · Zor 231,2' },
   ],
-  resultsNote: 'Parkur süreleri 0,1 saniyeye yuvarlanarak gösterilir; toplam, yuvarlanmamış sürelerden hesaplandığı için 0,1 saniye farklı görünebilir.',
   facts: [
     { label: 'Hazırlık', value: 'Yarış gününe kadar', detail: 'Katılımcıların kendi zamanında' },
     { label: 'Yarış günü', value: '28 Kasım 2026 Cumartesi', detail: 'Sıralama turları 15:00’te' },

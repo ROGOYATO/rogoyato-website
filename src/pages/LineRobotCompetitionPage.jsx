@@ -53,7 +53,6 @@ function General() {
           </li>
         ))}
       </ol>
-      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{competition.resultsNote}</p>
       <table className="mt-6 w-full text-sm">
         <tbody>
           {rows.map(([label, value]) => (
