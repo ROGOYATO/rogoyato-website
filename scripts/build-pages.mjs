@@ -19,7 +19,7 @@ const pages = [
   [lineRobotCompetition.path, lineRobotCompetition.title, true],
   ['/basarilar', 'Başarılar', true],
   ['/ekip', 'Ekibimiz', true],
-  ['/ekip/basvuru', 'Ekip Başvurusu', true],
+  ['/ekip/basvuru', 'Ekip Başvurusu', false],
   ['/hakkimizda', 'Hakkımızda', true],
   ['/arduino', 'Arduino Eğitimi', true],
   ...arduinoWeeks.map(({ week }) => [`/arduino/hafta/${week}`, `Arduino Eğitimi ${week}. Hafta`, true]),

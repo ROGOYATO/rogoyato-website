@@ -76,7 +76,7 @@ function Programme() {
       <h3 className="mt-6 font-semibold text-slate-900 dark:text-white">Yarış gününe kadar</h3>
       <p className="mt-1 leading-relaxed text-slate-700 dark:text-slate-300">{competition.beforeRaceDay}</p>
       <h3 className="mt-8 font-semibold text-slate-900 dark:text-white">Yarış günü: 28 Kasım 2026 Cumartesi</h3>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">TOBB ETÜ, ST-1 (Sosyal Tesisler Binası) · Çay ve kahve ikramı olacak</p>
+      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">TOBB ETÜ, ST-1 (Sosyal Tesisler Binası) · Çay ve kahve ikramı vardı</p>
       <table className="mt-4 w-full text-sm">
         <thead>
           <tr>
