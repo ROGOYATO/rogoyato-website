@@ -24,17 +24,18 @@ export const arduinoTraining = {
   ],
 }
 
-// The coding guide that goes with all four weeks' slides.
+// The coding guide that goes with all four weeks' slides. The PDFs' sizes
+// are as Windows shows them (1 MB = 1024 KB).
 export const arduinoCodingGuide = {
   file: 'arduino-sunumlari/kodlama-kavramlari.pdf',
   title: 'Arduino kodlama kavramları',
-  info: '25 konu · 62 sayfa · PDF · 0,3 MB',
+  info: '25 konu · 62 sayfa · PDF · 321 KB',
 }
 
 export const arduinoWeeks = [
   {
     week: 1,
-    slides: { file: 'arduino-sunumlari/hafta-1.pdf', title: '1. hafta ders sunumu', info: '37 slayt · PDF · 3 MB' },
+    slides: { file: 'arduino-sunumlari/hafta-1.pdf', title: '1. hafta ders sunumu', info: '37 slayt · PDF · 2,9 MB' },
     title: 'Arduino ile ilk devre',
     goal: 'Arduino IDE’yi kurup karta kod yükleme, LED ve butonla ilk giriş-çıkış devresini çalıştırma.',
     lessons: [
@@ -60,7 +61,7 @@ export const arduinoWeeks = [
   },
   {
     week: 2,
-    slides: { file: 'arduino-sunumlari/hafta-2.pdf', title: '2. hafta ders sunumu', info: '36 slayt · PDF · 0,7 MB' },
+    slides: { file: 'arduino-sunumlari/hafta-2.pdf', title: '2. hafta ders sunumu', info: '36 slayt · PDF · 654 KB' },
     title: 'Analog veri ve sensörler',
     goal: 'Değişen gerilimi sayıya çevirme, sensör verisini Seri Monitör’de izleme ve koşula göre tepki üretme.',
     lessons: [
@@ -86,7 +87,7 @@ export const arduinoWeeks = [
   },
   {
     week: 3,
-    slides: { file: 'arduino-sunumlari/hafta-3.pdf', title: '3. hafta ders sunumu', info: '43 slayt · PDF · 0,9 MB' },
+    slides: { file: 'arduino-sunumlari/hafta-3.pdf', title: '3. hafta ders sunumu', info: '43 slayt · PDF · 853 KB' },
     title: 'Mesafe, sıcaklık ve hareket',
     goal: 'Mesafe, sıcaklık ve nem ölçümüyle karar verme, servo sürme ve KH-09 ile çizgiyi algılama.',
     lessons: [
@@ -112,7 +113,7 @@ export const arduinoWeeks = [
   },
   {
     week: 4,
-    slides: { file: 'arduino-sunumlari/hafta-4.pdf', title: '4. hafta ders sunumu', info: '24 slayt · PDF · 3 MB' },
+    slides: { file: 'arduino-sunumlari/hafta-4.pdf', title: '4. hafta ders sunumu', info: '24 slayt · PDF · 2,8 MB' },
     title: 'Kızılötesi sensörden motor kontrolüne',
     goal: 'KH-09’u test etme, L298N ile iki DC motorun yönünü ve hızını kontrol etme. Robot şasisi bu hafta monte edilmez.',
     lessons: [
