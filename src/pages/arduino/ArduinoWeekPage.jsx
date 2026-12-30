@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, Cpu, Target, Trophy } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { arduinoWeeks } from '../../utils/arduinoTraining'
-import { Breadcrumb, Bullets, Chips, Label, Panel } from './ArduinoParts'
+import { arduinoCodingGuide, arduinoWeeks } from '../../utils/arduinoTraining'
+import { Breadcrumb, Bullets, Chips, Label, Panel, PdfLink } from './ArduinoParts'
 
 export default function ArduinoWeekPage() {
   const { week: weekParam } = useParams()
@@ -75,6 +75,11 @@ export default function ArduinoWeekPage() {
             <Chips items={week.materials} />
           </div>
         </Panel>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <PdfLink pdf={week.slides} />
+        <PdfLink pdf={arduinoCodingGuide} />
       </div>
 
       <Link

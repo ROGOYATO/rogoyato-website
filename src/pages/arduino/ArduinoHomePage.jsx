@@ -1,7 +1,7 @@
 import { ArrowRight, CheckCircle2, Package } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { arduinoTraining, arduinoWeeks } from '../../utils/arduinoTraining'
-import { Bullets, Label, Panel } from './ArduinoParts'
+import { arduinoCodingGuide, arduinoTraining, arduinoWeeks } from '../../utils/arduinoTraining'
+import { Bullets, Label, Panel, PdfLink } from './ArduinoParts'
 
 const flowMinutes = [55, 15, 50]
 
@@ -125,6 +125,16 @@ export default function ArduinoHomePage() {
             </Link>
           ))}
 
+        </div>
+      </section>
+
+      <section>
+        <Label>Ders notları</Label>
+        <h2 className="mt-2 font-hero text-2xl font-bold text-slate-900 dark:text-white">Sunumlar ve kodlama rehberi</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {[...arduinoWeeks.map((week) => week.slides), arduinoCodingGuide].map((pdf) => (
+            <PdfLink key={pdf.file} pdf={pdf} />
+          ))}
         </div>
       </section>
 
