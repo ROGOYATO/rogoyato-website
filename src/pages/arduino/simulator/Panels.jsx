@@ -268,9 +268,9 @@ const wordsMatch = (label, text) => {
 
 const RAILS = [
   ['T+', 'üst + hattı'],
-  ['T-', 'üst − hattı'],
+  ['T-', 'üst - hattı'],
   ['B+', 'alt + hattı'],
-  ['B-', 'alt − hattı'],
+  ['B-', 'alt - hattı'],
 ]
 
 // The breadboard's four rails, then the column halves holding a leg or a
@@ -279,7 +279,7 @@ function usedStrips(circuit, boardId) {
   const byId = breadboardHoles().byId
   const columns = new Map()
   const column = (hole) => {
-    if (!columns.has(hole.strip)) columns.set(hole.strip, { strip: hole.strip, name: `${hole.col} ${hole.strip.endsWith('t') ? 'a–e' : 'f–j'}`, col: hole.col, legs: [] })
+    if (!columns.has(hole.strip)) columns.set(hole.strip, { strip: hole.strip, name: `${hole.col} ${hole.strip.endsWith('t') ? 'a-e' : 'f-j'}`, col: hole.col, legs: [] })
     return columns.get(hole.strip)
   }
   const rails = RAILS.map(([strip, name]) => ({ strip, name, rail: true, legs: [] }))
@@ -426,7 +426,7 @@ function Readout({ part, state }) {
   if (state.angle !== undefined) rows.push(['Açı', `${Math.round(state.angle)}°`])
   if (state.on !== undefined) rows.push(['Ses', state.on ? `${Math.round(state.frequency)} Hz` : 'sessiz'])
   if (state.left !== undefined) rows.push(['Sol / sağ motor', `%${Math.round(state.left * 100)} / %${Math.round(state.right * 100)}`])
-  if (state.segments) rows.push(['Segmentler', ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'dp'].filter((_, i) => state.segments[i] > 0.5).join(' ') || '—'])
+  if (state.segments) rows.push(['Segmentler', ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'dp'].filter((_, i) => state.segments[i] > 0.5).join(' ') || '-'])
   if (!rows.length) return null
   return (
     <dl className="font-code mt-3 grid grid-cols-2 gap-x-3 gap-y-1 rounded-md bg-slate-50 p-2.5 text-xs dark:bg-white/5">
@@ -763,7 +763,7 @@ export function ConnectionsPanel({ circuit, selection, onSelect, onWire, onStrip
               {circuit.parts.some((part) => part.type === 'breadboard') ? (
                 <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                   Breadboard: listede, takılı parçaların bacaklarıyla aynı sütundaki boş delikler ve güç hatları hazır. Başka bir delik için satır harfini ve sütun numarasını
-                  yazın (ör. a12): harfler (a–j) breadboard’un kenarlarında, numaralar sütunların yanında yazar; 3B görünümde deliğin üstüne gelince adı da çıkar.
+                  yazın (ör. a12): harfler (a-j) breadboard’un kenarlarında, numaralar sütunların yanında yazar; 3B görünümde deliğin üstüne gelince adı da çıkar.
                 </p>
               ) : null}
               <div className="flex items-center gap-3">
@@ -917,7 +917,7 @@ export function CarHud({ car }) {
         {[
           ['Tur', car.laps],
           ['Bu tur', `${car.currentLap.toFixed(1)} s`],
-          ['En iyi', best ? `${best.toFixed(2)} s` : '—'],
+          ['En iyi', best ? `${best.toFixed(2)} s` : '-'],
         ].map(([key, value]) => (
           <div key={key} className="rounded-md bg-slate-50 px-2 py-2 dark:bg-white/5">
             <p className="text-[0.65rem] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">{key}</p>
@@ -954,7 +954,7 @@ export function CarWiring({ circuit, onWire }) {
   const wireFor = (part, pin) => directUnoPin(circuit, part, pin)
   const groups = [
     // The motors and the battery pack are wired with the chassis.
-    { part: 'driver', title: 'L298N motor sürücü', pins: PART_CATALOG.motorDriver.pins.filter((pin) => pin.kind === 'signal' || pin.kind === 'gnd'), note: 'Motorlar OUT1–OUT4’e, 4×AA pil +12V ve GND’ye takılı. GND’yi Arduino GND’sine de bağlayın.' },
+    { part: 'driver', title: 'L298N motor sürücü', pins: PART_CATALOG.motorDriver.pins.filter((pin) => pin.kind === 'signal' || pin.kind === 'gnd'), note: 'Motorlar OUT1-OUT4’e, 4×AA pil +12V ve GND’ye takılı. GND’yi Arduino GND’sine de bağlayın.' },
     ...['left', 'center', 'right'].map((side) => ({ part: `ir-${side}`, title: `KH-09 ${{ left: 'sol', center: 'orta', right: 'sağ' }[side]} sensör`, pins: PART_CATALOG.irSensor.pins })),
   ]
   return (

@@ -4,20 +4,20 @@ export const arduinoTraining = {
   summary: 'Dört haftalık bireysel Arduino eğitimi.',
   facts: [
     { label: 'Ders günü', value: 'Cumartesi' },
-    { label: 'Ders saati', value: '14:45–16:45' },
+    { label: 'Ders saati', value: '14:45-16:45' },
     { label: 'Ders konumu', value: 'TM 218' },
     { label: 'Program', value: '4 hafta' },
     { label: 'Çalışma biçimi', value: 'Bireysel' },
   ],
   dailyFlow: [
-    { time: '14:45–15:40', label: '1. ders' },
-    { time: '15:40–15:55', label: 'Ara' },
-    { time: '15:55–16:45', label: '2. ders' },
+    { time: '14:45-15:40', label: '1. ders' },
+    { time: '15:40-15:55', label: 'Ara' },
+    { time: '15:55-16:45', label: '2. ders' },
   ],
   outcomes: [
     'Arduino IDE kurup karta örnek ve özgün kod yükleyebilme',
     'Breadboard üzerinde temel devre kurabilme',
-    'Dijital giriş–çıkış, analog okuma ve PWM kullanabilme',
+    'Dijital giriş-çıkış, analog okuma ve PWM kullanabilme',
     'HC-SR04, LDR, DHT11 ve KH-09 gibi sensörlerden veri okuyabilme',
     'SG90 servo motoru konum kontrollü sürebilme',
     'L298N ile iki DC motorun yön ve hız kontrolünü yapabilme',
@@ -36,7 +36,7 @@ export const arduinoWeeks = [
     week: 1,
     slides: { file: 'arduino-sunumlari/hafta-1.pdf', title: '1. hafta ders sunumu', info: '37 slayt · PDF · 3 MB' },
     title: 'Arduino ile ilk devre',
-    goal: 'Arduino IDE’yi kurup karta kod yükleme, LED ve butonla ilk giriş–çıkış devresini çalıştırma.',
+    goal: 'Arduino IDE’yi kurup karta kod yükleme, LED ve butonla ilk giriş-çıkış devresini çalıştırma.',
     lessons: [
       [
         'Mikrodenetleyici nedir? Girdi, işleme, çıktı',
@@ -66,7 +66,7 @@ export const arduinoWeeks = [
     lessons: [
       [
         'Dijital ve analog sinyal farkı',
-        'analogRead ve 0–1023 aralığı',
+        'analogRead ve 0-1023 aralığı',
         'Seri Monitör: Serial.begin, print ve println',
         'PWM, görev döngüsü ve analogWrite',
         'Uygulama: potansiyometre ile LED parlaklığı (map)',
@@ -75,7 +75,7 @@ export const arduinoWeeks = [
         'Gerilim bölücü ve LDR ile gece lambası',
         'HC-SR04 ile mesafe ölçümü',
         'DHT11 kütüphanesiyle sıcaklık ve nem',
-        'Eşik değeri ve if–else',
+        'Eşik değeri ve if-else',
         'Uygulama: 15 cm’den yakın engelde buzzer uyarısı',
       ],
     ],
@@ -92,7 +92,7 @@ export const arduinoWeeks = [
     lessons: [
       [
         'HC-SR04 ile mesafe ölçümü',
-        'Eşik değeri ve if–else ile karar verme',
+        'Eşik değeri ve if-else ile karar verme',
         'Uygulama: mesafeye göre buzzer uyarısı',
         'DHT11 ile sıcaklık, nem ve hatalı okuma kontrolü',
       ],

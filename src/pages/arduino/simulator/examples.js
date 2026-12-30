@@ -5,12 +5,12 @@
 // the others are in answers.json.
 
 // Breadboard layouts: the board sits beside the digital header and parts
-// sit in its lower half (rows f–j), next to the Uno.
+// sit in its lower half (rows f-j), next to the Uno.
 const P = 0.254
 const BOARD = { id: 'bb', type: 'breadboard', position: [0, -9], rotation: 0 }
 const col = (n) => (n - 32) * P
 const row = Object.fromEntries(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'].map((name, i) => [name, i < 5 ? -0.381 - (4 - i) * P : 0.381 + (i - 5) * P]))
-// A resistor standing from row j into the bottom − rail.
+// A resistor standing from row j into the bottom - rail.
 const toRail = (row.j + 2.413) / 2
 const onBoard = (x, z) => [BOARD.position[0] + x, BOARD.position[1] + z]
 
@@ -162,11 +162,11 @@ void loop() {
     id: 'pot-pwm',
     week: 2,
     title: 'Potansiyometre ile LED parlaklığı',
-    summary: 'Potansiyometreyle LED’in parlaklığını ayarla; okunan değeri ve PWM değerini Seri Monitör’e yaz. Pot A0’a, LED 330 Ω dirençle PWM’li D9’a. 0–1023 aralığını map() ile 0–255’e çevir.',
+    summary: 'Potansiyometreyle LED’in parlaklığını ayarla; okunan değeri ve PWM değerini Seri Monitör’e yaz. Pot A0’a, LED 330 Ω dirençle PWM’li D9’a. 0-1023 aralığını map() ile 0-255’e çevir.',
     mode: 'bench',
     code: `// Görev: Potansiyometreyle LED’in parlaklığını ayarla; okunan değeri ve
 // PWM değerini Seri Monitör’e yaz. Pot A0’a, LED 330 Ω dirençle PWM’li
-// D9’a. 0–1023 aralığını map() ile 0–255’e çevir.
+// D9’a. 0-1023 aralığını map() ile 0-255’e çevir.
 
 void setup() {
 
@@ -321,9 +321,9 @@ void loop() {
     id: 'servo-pot',
     week: 3,
     title: 'Potansiyometre ile servo',
-    summary: 'Potansiyometreyi çevirince servo 0–180° arasında aynı oranda dönsün. Servo sinyali D9’a, pot A0’a.',
+    summary: 'Potansiyometreyi çevirince servo 0-180° arasında aynı oranda dönsün. Servo sinyali D9’a, pot A0’a.',
     mode: 'bench',
-    code: `// Görev: Potansiyometreyi çevirince servo 0–180° arasında aynı oranda
+    code: `// Görev: Potansiyometreyi çevirince servo 0-180° arasında aynı oranda
 // dönsün. Servo sinyali D9’a, pot A0’a.
 
 void setup() {
@@ -425,10 +425,10 @@ void loop() {
     id: 'yedi-segment',
     week: 6,
     title: '7 segment sayaç',
-    summary: 'Gösterge her saniye 0’dan 9’a kadar saysın. a–g segmentleri D2–D8’e; COM, 330 Ω dirençle GND’ye.',
+    summary: 'Gösterge her saniye 0’dan 9’a kadar saysın. a-g segmentleri D2-D8’e; COM, 330 Ω dirençle GND’ye.',
     mode: 'bench',
-    code: `// Görev: Gösterge her saniye 0’dan 9’a kadar saysın. a–g segmentleri
-// D2–D8’e; COM, 330 Ω dirençle GND’ye.
+    code: `// Görev: Gösterge her saniye 0’dan 9’a kadar saysın. a-g segmentleri
+// D2-D8’e; COM, 330 Ω dirençle GND’ye.
 
 void setup() {
 
@@ -452,12 +452,12 @@ void loop() {
     id: 'tek-motor',
     week: 4,
     title: 'Tek motorla ileri, dur, geri',
-    summary: 'L298N ile tek motoru 1 saniye ileri, sonra dur, 1 saniye geri, sonra dur komutlarıyla çalıştır; hız PWM 180. Motor OUT1–OUT2’ye; ENA D5, IN1 D8, IN2 D9. Motoru 4×AA pil besler: + ucu L298N’in VS (+12V) ucuna, − ucu GND’sine; GND’yi Arduino GND’siyle ortakla.',
+    summary: 'L298N ile tek motoru 1 saniye ileri, sonra dur, 1 saniye geri, sonra dur komutlarıyla çalıştır; hız PWM 180. Motor OUT1-OUT2’ye; ENA D5, IN1 D8, IN2 D9. Motoru 4×AA pil besler: + ucu L298N’in VS (+12V) ucuna, - ucu GND’sine; GND’yi Arduino GND’siyle ortakla.',
     mode: 'bench',
     code: `// Görev: L298N ile tek motoru 1 saniye ileri, sonra dur, 1 saniye geri,
-// sonra dur komutlarıyla çalıştır; hız PWM 180. Motor OUT1–OUT2’ye; ENA
+// sonra dur komutlarıyla çalıştır; hız PWM 180. Motor OUT1-OUT2’ye; ENA
 // D5, IN1 D8, IN2 D9. Motoru 4×AA pil besler: + ucu L298N’in VS (+12V)
-// ucuna, − ucu GND’sine; GND’yi Arduino GND’siyle ortakla.
+// ucuna, - ucu GND’sine; GND’yi Arduino GND’siyle ortakla.
 
 void setup() {
 
@@ -480,13 +480,13 @@ void loop() {
     id: 'motorlar',
     week: 4,
     title: 'İki motoru fonksiyonla yönet',
-    summary: 'İki motoru sırayla ileri, dur, geri, sola, sağa ve dur komutlarıyla çalıştır; hepsini sur(sol, sag) fonksiyonuyla yönet: işaret yönü, mutlak değer PWM’i belirlesin. Sol motor OUT1–OUT2’ye, sağ motor OUT3–OUT4’e; ENA D5, IN1 D8, IN2 D9, ENB D6, IN3 D10, IN4 D11. Motorları 4×AA pil besler: + ucu L298N’in VS (+12V) ucuna, − ucu GND’sine; GND’yi Arduino GND’siyle ortakla.',
+    summary: 'İki motoru sırayla ileri, dur, geri, sola, sağa ve dur komutlarıyla çalıştır; hepsini sur(sol, sag) fonksiyonuyla yönet: işaret yönü, mutlak değer PWM’i belirlesin. Sol motor OUT1-OUT2’ye, sağ motor OUT3-OUT4’e; ENA D5, IN1 D8, IN2 D9, ENB D6, IN3 D10, IN4 D11. Motorları 4×AA pil besler: + ucu L298N’in VS (+12V) ucuna, - ucu GND’sine; GND’yi Arduino GND’siyle ortakla.',
     mode: 'bench',
     code: `// Görev: İki motoru sırayla ileri, dur, geri, sola, sağa ve dur
 // komutlarıyla çalıştır; hepsini sur(sol, sag) fonksiyonuyla yönet:
-// işaret yönü, mutlak değer PWM’i belirlesin. Sol motor OUT1–OUT2’ye,
-// sağ motor OUT3–OUT4’e; ENA D5, IN1 D8, IN2 D9, ENB D6, IN3 D10, IN4
-// D11. Motorları 4×AA pil besler: + ucu L298N’in VS (+12V) ucuna, − ucu
+// işaret yönü, mutlak değer PWM’i belirlesin. Sol motor OUT1-OUT2’ye,
+// sağ motor OUT3-OUT4’e; ENA D5, IN1 D8, IN2 D9, ENB D6, IN3 D10, IN4
+// D11. Motorları 4×AA pil besler: + ucu L298N’in VS (+12V) ucuna, - ucu
 // GND’sine; GND’yi Arduino GND’siyle ortakla.
 
 void setup() {

@@ -49,7 +49,7 @@ class Button extends Part {
   }
 }
 
-// Standard hobby servo: 544–2400 µs pulse maps to 0–180°, the same range the
+// Standard hobby servo: 544-2400 µs pulse maps to 0-180°, the same range the
 // Arduino Servo library uses.
 class ServoMotor extends Part {
   constructor(uno, config) {
@@ -196,7 +196,7 @@ class MotorDriver extends Part {
 }
 
 // GL5528, the kit's 5 mm LDR: about 15 kΩ at 10 lux (the datasheet gives
-// 8–20 kΩ) and γ = 0.7, so ten times the light gives a fifth of the
+// 8-20 kΩ) and γ = 0.7, so ten times the light gives a fifth of the
 // resistance; in the dark it settles near 1 MΩ.
 export function ldrOhms(lux) {
   const curve = lux > 0 ? 15_000 * (lux / 10) ** -0.7 : Infinity
@@ -301,7 +301,7 @@ class NetSolver extends Part {
     for (const net of nets) if (reached.has(net)) volts[net] = driven[net] ?? 0.5
     const free = [...nets].filter((net) => reached.has(net) && driven[net] === undefined)
     const around = Object.fromEntries(free.map((net) => [net, links.filter((l) => l.a === net || l.b === net)]))
-    // Gauss–Seidel on the node equations; a breadboard circuit settles in a
+    // Gauss-Seidel on the node equations; a breadboard circuit settles in a
     // few dozen rounds.
     for (let round = 0; round < 60 && free.length; round += 1) {
       let change = 0

@@ -252,7 +252,7 @@ function buildDetailedCar() {
   // Battery pack leads to the L298N's +12V and GND (its power terminal faces back).
   car.add(wire([[-9.3, plateTop + 0.5, -4.6], [-7, top + 0.3, -5.05], [-3.6, top + 0.3, -3.6], [-2.75, plateTop + 1.1, 0.5]], '#c81e1e'))
   car.add(wire([[-9.3, plateTop + 0.5, -4.3], [-7, top + 0.2, -4.85], [-3.9, top + 0.2, -3.2], [-2.75, plateTop + 1.1, 0]], '#141416'))
-  // Motor leads up through the cable slot to OUT1–OUT4 at the sides.
+  // Motor leads up through the cable slot to OUT1-OUT4 at the sides.
   for (const sign of [-1, 1]) {
     car.add(wire([[-6.1, WHEEL_RADIUS * CM - 0.3, sign * 4.0], [-3.5, plateBottom - 0.3, sign * 1.2], [-1.0, plateTop + 0.4, sign * 0.2], [-1.15, plateTop + 1.3, sign * 2.3], [-1.15, plateTop + 1.0, sign * 1.85]], '#c81e1e'))
     car.add(wire([[-6.1, WHEEL_RADIUS * CM - 0.6, sign * 4.3], [-3.2, plateBottom - 0.4, sign * 1.5], [-0.8, plateTop + 0.4, sign * 0.5], [-0.65, plateTop + 1.3, sign * 2.3], [-0.65, plateTop + 1.0, sign * 1.85]], '#141416'))
@@ -260,7 +260,7 @@ function buildDetailedCar() {
   // 9 V snap to the Uno's barrel jack (front right of the board).
   car.add(wire([[-3.4, plateTop + 0.9, 3.0], [-1.5, top + 0.9, 3.6], [1.5, top + 0.6, 3.9], [2.0, plateTop + 1.3, 3.4]], '#c81e1e'))
   car.add(wire([[-3.4, plateTop + 0.9, 2.7], [-1.5, top + 0.7, 3.3], [1.5, top + 0.5, 3.6], [2.0, plateTop + 1.3, 3.1]], '#141416'))
-  // Logic header (ENA, IN1–IN4, ENB) to the Uno's digital pins, and the
+  // Logic header (ENA, IN1-IN4, ENB) to the Uno's digital pins, and the
   // L298N's GND to the Uno's.
   const colours = ['#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7', '#ec4899']
   colours.forEach((colour, i) => {

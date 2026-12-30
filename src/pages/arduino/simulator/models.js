@@ -1204,7 +1204,7 @@ const BUILDERS = {
   },
 
   // The L298N board: the chip under its finned heat sink, the logic header
-  // (ENA, IN1–IN4, ENB) and blue screw terminals: OUT1/OUT2 and OUT3/OUT4 for
+  // (ENA, IN1-IN4, ENB) and blue screw terminals: OUT1/OUT2 and OUT3/OUT4 for
   // the motors on either side, +12V, GND and +5V in front. A wire to a
   // terminal ends under its screw.
   motorDriver(part, definition) {

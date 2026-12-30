@@ -54,7 +54,7 @@ export default function ArduinoWeekPage() {
           <Panel key={lessonIndex}>
             <div className="mb-4 flex items-center justify-between gap-3">
               <h2 className="font-hero text-xl font-bold text-slate-900 dark:text-white">{lessonIndex + 1}. ders</h2>
-              <span className="font-code text-xs text-slate-500 dark:text-slate-400">{lessonIndex === 0 ? '14:45–15:40' : '15:55–16:45'}</span>
+              <span className="font-code text-xs text-slate-500 dark:text-slate-400">{lessonIndex === 0 ? '14:45-15:40' : '15:55-16:45'}</span>
             </div>
             <Bullets items={items} />
           </Panel>

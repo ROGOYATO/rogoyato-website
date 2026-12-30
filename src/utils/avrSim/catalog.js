@@ -65,12 +65,12 @@ function moduleRow(type, pins) {
 export const PART_CATALOG = {
   breadboard: {
     name: 'Breadboard (830)',
-    help: 'Aynı sütundaki a–e delikleri birbirine, f–j delikleri birbirine bağlıdır; orta kanal iki yarıyı ayırır. Kenardaki + ve − hatları boydan boya bağlıdır.',
+    help: 'Aynı sütundaki a-e delikleri birbirine, f-j delikleri birbirine bağlıdır; orta kanal iki yarıyı ayırır. Kenardaki + ve - hatları boydan boya bağlıdır.',
     pins: [],
   },
   resistor: {
     name: 'Direnç',
-    help: 'LED’in akımını sınırlamak (220–330 Ω) ya da buton için pull-down/pull-up (10 kΩ) olarak kullanılır. Yönü yoktur.',
+    help: 'LED’in akımını sınırlamak (220-330 Ω) ya da buton için pull-down/pull-up (10 kΩ) olarak kullanılır. Yönü yoktur.',
     pins: [{ id: 'A', label: '1', kind: 'lead', x: -2 * PITCH, z: 0 }, { id: 'B', label: '2', kind: 'lead', x: 2 * PITCH, z: 0 }],
     props: { ohms: 330 },
     options: { ohms: RESISTOR_VALUES },
@@ -78,8 +78,8 @@ export const PART_CATALOG = {
   },
   bareLed: {
     name: 'LED (5 mm)',
-    help: 'Uzun bacak (+, anot) yüksek gerilime, kısa bacak (−, katot) GND’ye gelir. Ters takılırsa yanmaz; seri direnç olmadan bağlanırsa gerçekte LED ya da pin zarar görebilir.',
-    pins: [{ id: 'A', label: '+', kind: 'lead', x: -PITCH / 2, z: 0 }, { id: 'K', label: '−', kind: 'lead', x: PITCH / 2, z: 0 }],
+    help: 'Uzun bacak (+, anot) yüksek gerilime, kısa bacak (-, katot) GND’ye gelir. Ters takılırsa yanmaz; seri direnç olmadan bağlanırsa gerçekte LED ya da pin zarar görebilir.',
+    pins: [{ id: 'A', label: '+', kind: 'lead', x: -PITCH / 2, z: 0 }, { id: 'K', label: '-', kind: 'lead', x: PITCH / 2, z: 0 }],
     props: { color: 'red' },
     options: { color: LED_COLORS },
     bare: true,
@@ -97,8 +97,8 @@ export const PART_CATALOG = {
   },
   led: {
     name: 'LED modülü',
-    help: 'Direnci üzerinde LED modülü. + ucunu bir dijital pine, − ucunu GND’ye bağlayın.',
-    pins: moduleRow('led', [{ id: 'SIG', label: '+', kind: 'signal' }, { id: 'GND', label: '−', kind: 'gnd' }]),
+    help: 'Direnci üzerinde LED modülü. + ucunu bir dijital pine, - ucunu GND’ye bağlayın.',
+    pins: moduleRow('led', [{ id: 'SIG', label: '+', kind: 'signal' }, { id: 'GND', label: '-', kind: 'gnd' }]),
     props: { color: 'red' },
     options: { color: LED_COLORS },
     legacy: true, // not in the kit: kept for saved projects, not offered
@@ -113,10 +113,10 @@ export const PART_CATALOG = {
   // the breadboard like a resistor or an LED.
   rgbLed: {
     name: 'RGB LED (5 mm, ortak katot)',
-    help: 'En uzun bacak ortak katottur (−), GND’ye gider. R, G ve B bacakları birer dirençle (220–330 Ω) PWM pinlerine bağlanınca renkler karışır.',
+    help: 'En uzun bacak ortak katottur (-), GND’ye gider. R, G ve B bacakları birer dirençle (220-330 Ω) PWM pinlerine bağlanınca renkler karışır.',
     pins: [
       { id: 'R', label: 'R', kind: 'lead', x: -1.5 * PITCH, z: 0 },
-      { id: 'GND', label: '− (uzun)', kind: 'lead', x: -0.5 * PITCH, z: 0 },
+      { id: 'GND', label: '- (uzun)', kind: 'lead', x: -0.5 * PITCH, z: 0 },
       { id: 'G', label: 'G', kind: 'lead', x: 0.5 * PITCH, z: 0 },
       { id: 'B', label: 'B', kind: 'lead', x: 1.5 * PITCH, z: 0 },
     ],
@@ -124,7 +124,7 @@ export const PART_CATALOG = {
   },
   potentiometer: {
     name: '10K potansiyometre',
-    help: 'Kenar bacakları 5V ve GND’ye, orta bacak (gezer uç) bir analog pine (A0–A5) bağlanır. Çevirdikçe orta bacağın gerilimi 0–5 V arasında değişir.',
+    help: 'Kenar bacakları 5V ve GND’ye, orta bacak (gezer uç) bir analog pine (A0-A5) bağlanır. Çevirdikçe orta bacağın gerilimi 0-5 V arasında değişir.',
     pins: [
       { id: 'VCC', label: '1', kind: 'lead', x: -2 * PITCH, z: 0 },
       { id: 'SIG', label: '2 (orta)', kind: 'lead', x: 0, z: 0 },
@@ -140,8 +140,8 @@ export const PART_CATALOG = {
   },
   buzzer: {
     name: 'Aktif buzzer (5 V)',
-    help: 'Uzun bacak (+) dijital pine, kısa bacak (−) GND’ye. Pin HIGH olunca kendi tonunda öter; tone() ile farklı sesler de çıkar.',
-    pins: [{ id: 'SIG', label: '+', kind: 'lead', x: -1.5 * PITCH, z: 0 }, { id: 'GND', label: '−', kind: 'lead', x: 1.5 * PITCH, z: 0 }],
+    help: 'Uzun bacak (+) dijital pine, kısa bacak (-) GND’ye. Pin HIGH olunca kendi tonunda öter; tone() ile farklı sesler de çıkar.',
+    pins: [{ id: 'SIG', label: '+', kind: 'lead', x: -1.5 * PITCH, z: 0 }, { id: 'GND', label: '-', kind: 'lead', x: 1.5 * PITCH, z: 0 }],
     bare: true,
   },
   servo: {
@@ -158,13 +158,13 @@ export const PART_CATALOG = {
   dht11: {
     name: 'DHT11',
     help: 'Sıcaklık ve nem sensörü. DHT kütüphanesiyle okunur: DHT dht(pin, DHT11);',
-    // KY-015 order: S, VCC in the middle, −.
-    pins: moduleRow('dht11', [{ id: 'DATA', label: 'S', kind: 'signal' }, { id: 'VCC', label: 'VCC', kind: 'vcc' }, { id: 'GND', label: '−', kind: 'gnd' }]),
+    // KY-015 order: S, VCC in the middle, -.
+    pins: moduleRow('dht11', [{ id: 'DATA', label: 'S', kind: 'signal' }, { id: 'VCC', label: 'VCC', kind: 'vcc' }, { id: 'GND', label: '-', kind: 'gnd' }]),
   },
   sevenSegment: {
     name: '7 segment (14 mm, ortak katot)',
-    help: 'Orta kanalın üstüne takılır. Üst ve alt sıranın ortasındaki iki COM bacağı ortak katottur (GND). a–g ve dp segmentleri dirençle dijital pinlere bağlanır; HIGH olan segment yanar.',
-    // Pins 10–6 along the top, 1–5 along the bottom, 15.24 mm apart.
+    help: 'Orta kanalın üstüne takılır. Üst ve alt sıranın ortasındaki iki COM bacağı ortak katottur (GND). a-g ve dp segmentleri dirençle dijital pinlere bağlanır; HIGH olan segment yanar.',
+    // Pins 10-6 along the top, 1-5 along the bottom, 15.24 mm apart.
     pins: [
       ...['g', 'f', 'COM', 'a', 'b'].map((id, i) => ({ id, label: id, kind: 'lead', x: (i - 2) * PITCH, z: -3 * PITCH })),
       ...['e', 'd', 'COM2', 'c', 'dp'].map((id, i) => ({ id, label: id === 'COM2' ? 'COM' : id, kind: 'lead', x: (i - 2) * PITCH, z: 3 * PITCH })),
@@ -178,7 +178,7 @@ export const PART_CATALOG = {
   },
   motorDriver: {
     name: 'L298N motor sürücü',
-    help: 'IN1/IN2, OUT1–OUT2’ye bağlı motorun; IN3/IN4, OUT3–OUT4’e bağlı motorun yönünü belirler. ENA/ENB’ye PWM verirseniz hız ayarlanır; boş bırakırsanız jumper tam hız verir. Motorlar +12V girişine bağlı pilden beslenir; pilin − ucu ve Arduino GND’si L298N’in GND’sinde ortaklanır.',
+    help: 'IN1/IN2, OUT1-OUT2’ye bağlı motorun; IN3/IN4, OUT3-OUT4’e bağlı motorun yönünü belirler. ENA/ENB’ye PWM verirseniz hız ayarlanır; boş bırakırsanız jumper tam hız verir. Motorlar +12V girişine bağlı pilden beslenir; pilin - ucu ve Arduino GND’si L298N’in GND’sinde ortaklanır.',
     pins: [
       ...moduleRow('motorDriver', [
         { id: 'ENA', label: 'ENA', kind: 'signal', optional: true },
@@ -200,7 +200,7 @@ export const PART_CATALOG = {
   },
   ttMotor: {
     name: 'TT motor + teker (6 V, 250 rpm)',
-    help: 'Redüktörlü DC motor ve 66 mm teker. İki kablosu L298N’in aynı kanalına (OUT1–OUT2 ya da OUT3–OUT4) bağlanır; kabloları ters bağlarsanız ters döner. Arduino pinine doğrudan bağlanmaz: pin motorun akımını veremez.',
+    help: 'Redüktörlü DC motor ve 66 mm teker. İki kablosu L298N’in aynı kanalına (OUT1-OUT2 ya da OUT3-OUT4) bağlanır; kabloları ters bağlarsanız ters döner. Arduino pinine doğrudan bağlanmaz: pin motorun akımını veremez.',
     pins: [
       { id: 'M1', label: 'kırmızı', kind: 'motorLead', x: -0.25, z: -6.4 },
       { id: 'M2', label: 'siyah', kind: 'motorLead', x: 0.25, z: -6.4 },
@@ -210,11 +210,11 @@ export const PART_CATALOG = {
   },
   battery: {
     name: '4×AA pil yuvası (6 V)',
-    help: 'Dört kalem pil seri bağlıdır: yaklaşık 6 V. Kırmızı kablo (+) L298N’in +12V girişine, siyah kablo (−) L298N’in GND’sine gider; o GND ayrıca Arduino GND’sine bağlanır. Pili Arduino’nun 5V pinine bağlamayın.',
+    help: 'Dört kalem pil seri bağlıdır: yaklaşık 6 V. Kırmızı kablo (+) L298N’in +12V girişine, siyah kablo (-) L298N’in GND’sine gider; o GND ayrıca Arduino GND’sine bağlanır. Pili Arduino’nun 5V pinine bağlamayın.',
     // The ends of its red and black leads.
     pins: [
       { id: 'PLUS', label: '+ (kırmızı)', kind: 'vcc', x: -0.35, z: -3.7 },
-      { id: 'MINUS', label: '− (siyah)', kind: 'gnd', x: 0.35, z: -3.7 },
+      { id: 'MINUS', label: '- (siyah)', kind: 'gnd', x: 0.35, z: -3.7 },
     ],
     power: true,
     noPlug: true,
@@ -251,9 +251,9 @@ export function breadboardHoles() {
     // Power rails: groups of five holes along both long edges.
     if (col >= 3 && col <= 61 && (col - 3) % 6 !== 5) {
       holes.push({ id: `T+${col}`, x, z: -2.413, strip: 'T+', col, rail: '+' })
-      holes.push({ id: `T-${col}`, x, z: -2.159, strip: 'T-', col, rail: '−' })
+      holes.push({ id: `T-${col}`, x, z: -2.159, strip: 'T-', col, rail: '-' })
       holes.push({ id: `B+${col}`, x, z: 2.159, strip: 'B+', col, rail: '+' })
-      holes.push({ id: `B-${col}`, x, z: 2.413, strip: 'B-', col, rail: '−' })
+      holes.push({ id: `B-${col}`, x, z: 2.413, strip: 'B-', col, rail: '-' })
     }
   }
   holeCache = { list: holes, byId: new Map(holes.map((hole) => [hole.id, hole])) }
@@ -264,7 +264,7 @@ export function describeHole(holeId) {
   const hole = breadboardHoles().byId.get(holeId)
   if (!hole) return holeId
   if (hole.rail) return `${hole.id.startsWith('T') ? 'üst' : 'alt'} ${hole.rail} hattı (${hole.col})`
-  return `${hole.id} (${hole.col}. sütun, ${hole.strip.endsWith('t') ? 'a–e' : 'f–j'})`
+  return `${hole.id} (${hole.col}. sütun, ${hole.strip.endsWith('t') ? 'a-e' : 'f-j'})`
 }
 
 // ------------------------------------------------------------- geometry --
@@ -624,7 +624,7 @@ export function describeNet(nets, key) {
   return parts
 }
 
-// "Kırmızı LED · +" or "Breadboard · a12 (12. sütun, a–e)" for a wire end.
+// "Kırmızı LED · +" or "Breadboard · a12 (12. sütun, a-e)" for a wire end.
 export function describeEndpoint(circuit, end) {
   if (end.uno) return UNO_ALIASES[end.anchor] ? `${end.anchor} (${end.uno})` : end.uno
   const part = circuit.parts.find((p) => p.id === end.part)
@@ -669,7 +669,7 @@ export function resolveCircuit(input) {
   const channels = [] // L298N outputs that can turn a motor
   const ioUsedByBare = new Set()
 
-  // Battery packs: where their + and − leads go.
+  // Battery packs: where their + and - leads go.
   const batteryPlus = new Set()
   const batteryMinus = new Set()
   for (const part of circuit.parts.filter((p) => p.type === 'battery')) {
@@ -679,7 +679,7 @@ export function resolveCircuit(input) {
     batteryMinus.add(minus)
     const name = partLabel(part)
     const top = get(plus)
-    if (plus === minus) issues.push({ part: part.id, level: 'error', message: `Kısa devre: ${name} + ve − uçları birbirine bağlı. Gerçekte piller ısınır.` })
+    if (plus === minus) issues.push({ part: part.id, level: 'error', message: `Kısa devre: ${name} + ve - uçları birbirine bağlı. Gerçekte piller ısınır.` })
     else if (top.vcc || top.io.length || top.v33) issues.push({ part: part.id, level: 'error', message: `${name}: + ucu Arduino’nun ${top.vcc ? '5V' : top.v33 ? '3.3V' : 'bir'} pinine bağlı. 6 V doğrudan 5 V hattına ya da pinlere verilmez; kart zarar görebilir.` })
     else if (top.gnd) issues.push({ part: part.id, level: 'error', message: `Kısa devre: ${name} + ucu GND’ye bağlı.` })
   }
@@ -739,7 +739,7 @@ export function resolveCircuit(input) {
           const named = pinNames(info.io[0])
           if (info.io.length > 1) issues.push({ part: part.id, level: 'warning', message: `${name}: ${pin.label} ucu aynı anda ${info.io.map(pinNames).join(', ')} pinlerine bağlı.` })
           if (info.io[0] <= 1) issues.push({ part: part.id, level: 'warning', message: `${name}: ${named}, Serial için kullanılır; Seri Monitör ile birlikte sorun çıkarır.` })
-          if (pin.analog && info.io[0] < 14) issues.push({ part: part.id, level: 'warning', message: `${name}: ${pin.label} ucu analog bir pine (A0–A5) bağlanmalı; ${named} yalnızca HIGH/LOW okur.` })
+          if (pin.analog && info.io[0] < 14) issues.push({ part: part.id, level: 'warning', message: `${name}: ${pin.label} ucu analog bir pine (A0-A5) bağlanmalı; ${named} yalnızca HIGH/LOW okur.` })
           if (info.vcc || info.gnd) issues.push({ part: part.id, level: 'warning', message: `${name}: ${pin.label} hattı hem ${named} pinine hem ${info.vcc ? '5V' : 'GND'}’ye bağlı.` })
         } else if (pin.output) {
           problems.push(`${pin.label} çıkışı doğrudan ${info.vcc ? '5V' : 'GND'}’ye bağlı.`)
@@ -756,7 +756,7 @@ export function resolveCircuit(input) {
       extra = { toward: other.gnd ? 'gnd' : 'vcc' }
     }
     if (part.type === 'motorDriver' && batteryPlus.has(nets.find(`P:${part.id}:VS`)) && !batteryMinus.has(nets.find(`P:${part.id}:GND`))) {
-      problems.push('Pilin − ucu L298N’in GND’sine bağlanmalı (Arduino GND’siyle ortak).')
+      problems.push('Pilin - ucu L298N’in GND’sine bağlanmalı (Arduino GND’siyle ortak).')
     }
     if (problems.length) {
       issues.push({ part: part.id, level: 'error', message: `${name} çalışmıyor: ${problems.join(' ')}` })
@@ -792,7 +792,7 @@ export function resolveCircuit(input) {
     const channel = channels.find(({ outs }) => (outs[0] === a && outs[1] === b) || (outs[0] === b && outs[1] === a))
     if (!channel) {
       const known = new Set(circuit.parts.filter((p) => p.type === 'motorDriver').flatMap((d) => ['OUT1', 'OUT2', 'OUT3', 'OUT4'].map((pin) => nets.find(`P:${d.id}:${pin}`))))
-      if (known.has(a) || known.has(b)) issues.push({ part: part.id, level: 'warning', message: `${name}: iki kablo da L298N’in aynı kanalına bağlanmalı (OUT1–OUT2 ya da OUT3–OUT4).` })
+      if (known.has(a) || known.has(b)) issues.push({ part: part.id, level: 'warning', message: `${name}: iki kablo da L298N’in aynı kanalına bağlanmalı (OUT1-OUT2 ya da OUT3-OUT4).` })
       continue
     }
     engineParts.push({ id: part.id, type: 'ttMotor', pins: { enable: channel.enable, forward: channel.forward, backward: channel.backward, sign: channel.outs[0] === a ? 1 : -1 } })
@@ -814,10 +814,10 @@ export function resolveCircuit(input) {
     const part = circuit.parts.find((p) => p.id === led.part)
     const direct = (info) => info.io.length || info.vcc || info.gnd
     if (direct(get(led.anode)) && direct(get(led.cathode)) && !neighbours(led.anode).length && !neighbours(led.cathode).length) {
-      warn(led.part, `${partLabel(part)}: Seri direnç yok. Gerçekte LED’den fazla akım geçer; LED ya da pin zarar görebilir (220–330 Ω kullanın).`)
+      warn(led.part, `${partLabel(part)}: Seri direnç yok. Gerçekte LED’den fazla akım geçer; LED ya da pin zarar görebilir (220-330 Ω kullanın).`)
     }
     if (reaches(led.anode, (info) => info.gnd) && reaches(led.cathode, isSource)) {
-      warn(led.part, `${partLabel(part)} ters takılmış: ${part.type === 'bareLed' ? 'uzun bacak (+) pine ya da 5V’a, kısa bacak (−) GND’ye' : 'ortak katot (COM, −) GND’ye'} gelmeli. Bu hâliyle yanmaz.`)
+      warn(led.part, `${partLabel(part)} ters takılmış: ${part.type === 'bareLed' ? 'uzun bacak (+) pine ya da 5V’a, kısa bacak (-) GND’ye' : 'ortak katot (COM, -) GND’ye'} gelmeli. Bu hâliyle yanmaz.`)
     }
   }
   // A button from a pin to GND is the INPUT_PULLUP circuit: the chip's own

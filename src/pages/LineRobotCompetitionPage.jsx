@@ -123,7 +123,7 @@ function Regulation() {
         {competition.rules.map((section, index) => (
           <section key={section.title} className="break-inside-avoid">
             <h3 className="font-semibold text-slate-900 dark:text-white">
-              Madde {index + 1} – {section.title}
+              Madde {index + 1} - {section.title}
             </h3>
             <ol className="mt-2 space-y-1.5">
               {section.items.map((item, itemIndex) => (
@@ -177,7 +177,7 @@ function Regulation() {
           </section>
         ))}
         <section>
-          <h3 className="font-semibold text-slate-900 dark:text-white">Ek – Robot malzemeleri</h3>
+          <h3 className="font-semibold text-slate-900 dark:text-white">Ek - Robot malzemeleri</h3>
           <p className="mt-2 text-[0.95rem] leading-relaxed text-slate-700 dark:text-slate-300">{competition.materials.join(', ')}.</p>
         </section>
       </div>

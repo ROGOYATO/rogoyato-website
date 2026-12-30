@@ -68,7 +68,7 @@ function describeUnoPin(pin, anchor) {
   if (pin === 'RESET') return 'RESET · GND’ye çekilince kart resetlenir'
   if (pin === 'AREF') return 'AREF · analogRead için dış referans voltajı (analogReference(EXTERNAL))'
   if (pin === 'NC') return 'NC · hiçbir yere bağlı değil'
-  if (pin === 'VIN') return 'VIN · 6–20 V giriş (adaptör voltajı)'
+  if (pin === 'VIN') return 'VIN · 6-20 V giriş (adaptör voltajı)'
   if (pin === '5V' || pin === '3V3') return `${pin} · besleme`
   if (pin === 'GND') return 'GND · toprak'
   if (pin === 'A4') return 'A4 · analog giriş · I2C SDA'
