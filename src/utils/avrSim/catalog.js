@@ -684,6 +684,15 @@ export function resolveCircuit(input) {
     else if (top.gnd) issues.push({ part: part.id, level: 'error', message: `Kısa devre: ${name} + ucu GND’ye bağlı.` })
   }
 
+  // With a motor on only one of an L298N's channels, the other channel's
+  // direction pins may stay open, as on the real module.
+  const motorLeads = new Set(circuit.parts.filter((p) => p.type === 'ttMotor').flatMap((p) => ['M1', 'M2'].map((pin) => nets.find(`P:${p.id}:${pin}`))))
+  const idleInputs = (driver) => {
+    const [first, second] = [['OUT1', 'OUT2'], ['OUT3', 'OUT4']].map((outs) => outs.some((pin) => motorLeads.has(nets.find(`P:${driver}:${pin}`))))
+    if (first === second) return new Set()
+    return new Set(first ? ['IN3', 'IN4'] : ['IN1', 'IN2'])
+  }
+
   for (const part of circuit.parts) {
     const definition = PART_CATALOG[part.type]
     if (!definition || part.type === 'breadboard' || definition.power || definition.driven) continue
@@ -707,6 +716,7 @@ export function resolveCircuit(input) {
     const problems = []
     const io = {}
     const constant = {}
+    const idle = part.type === 'motorDriver' ? idleInputs(part.id) : new Set()
     for (const pin of definition.pins) {
       const root = nets.find(`P:${part.id}:${pin.id}`)
       const info = get(root)
@@ -718,7 +728,7 @@ export function resolveCircuit(input) {
       }
       const connected = info.io.length || info.vcc || info.gnd || info.v33
       if (!connected) {
-        if (!pin.optional && pin.kind !== 'end') problems.push(`${pin.label} ucu bağlı değil.`)
+        if (!pin.optional && pin.kind !== 'end' && !idle.has(pin.id)) problems.push(`${pin.label} ucu bağlı değil.`)
         continue
       }
       if (pin.kind === 'vcc' && !info.vcc) problems.push(info.v33 ? `${pin.label} 3.3V’ta; bu parça 5V ister.` : `${pin.label} ucu 5V’a bağlanmalı.`)
@@ -728,7 +738,7 @@ export function resolveCircuit(input) {
           io[pin.id] = info.io[0]
           const named = pinNames(info.io[0])
           if (info.io.length > 1) issues.push({ part: part.id, level: 'warning', message: `${name}: ${pin.label} ucu aynı anda ${info.io.map(pinNames).join(', ')} pinlerine bağlı.` })
-          if (info.io[0] <= 1) issues.push({ part: part.id, level: 'warning', message: `${name}: ${named}, Serial için kullanılır; Serial Monitor ile birlikte sorun çıkarır.` })
+          if (info.io[0] <= 1) issues.push({ part: part.id, level: 'warning', message: `${name}: ${named}, Serial için kullanılır; Seri Monitör ile birlikte sorun çıkarır.` })
           if (pin.analog && info.io[0] < 14) issues.push({ part: part.id, level: 'warning', message: `${name}: ${pin.label} ucu analog bir pine (A0–A5) bağlanmalı; ${named} yalnızca HIGH/LOW okur.` })
           if (info.vcc || info.gnd) issues.push({ part: part.id, level: 'warning', message: `${name}: ${pin.label} hattı hem ${named} pinine hem ${info.vcc ? '5V' : 'GND'}’ye bağlı.` })
         } else if (pin.output) {

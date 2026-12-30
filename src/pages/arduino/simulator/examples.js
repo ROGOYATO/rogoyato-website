@@ -1,4 +1,6 @@
-// The simulator's exercises, following the training weeks. Each starts with
+// The simulator's exercises, following the training's slides week by week
+// (public/arduino-sunumlari); week 5 is the competition, 6 extras that are
+// not in the slides. Each starts with
 // an empty sketch and its parts placed but unwired. Blink's answer is here,
 // the others are in answers.json.
 
@@ -78,7 +80,7 @@ void loop() {
   {
     id: 'breadboard-led',
     week: 1,
-    title: 'Breadboard’da LED',
+    title: 'Harici LED’i yakıp söndür',
     summary: 'Breadboard’daki LED’i 330 Ω dirençle D8’e bağla ve yarım saniyede bir yakıp söndür.',
     mode: 'bench',
     code: `// Görev: Breadboard’daki LED’i 330 Ω dirençle D8’e bağla ve yarım
@@ -104,7 +106,7 @@ void loop() {
   {
     id: 'buton-led',
     week: 1,
-    title: 'Butonla LED',
+    title: 'Butona basınca LED yansın',
     summary: 'Butona basılı tutunca LED yansın, bırakınca sönsün. Buton D7 ile GND arasına, LED 330 Ω dirençle D8’e. Ayrı direnç yok: INPUT_PULLUP kullan.',
     mode: 'bench',
     code: `// Görev: Butona basılı tutunca LED yansın, bırakınca sönsün. Buton D7 ile
@@ -131,13 +133,40 @@ void loop() {
     },
   },
   {
+    id: 'pot-seri',
+    week: 2,
+    title: 'Potansiyometreyi Seri Monitör’de izle',
+    summary: 'Potansiyometrenin değerini 100 ms’de bir okuyup Seri Monitör’e yaz. Dış uçlar 5 V ve GND’ye, orta uç A0’a. Potu seçip çevirince sayı 0 ile 1023 arasında değişir.',
+    mode: 'bench',
+    code: `// Görev: Potansiyometrenin değerini 100 ms’de bir okuyup Seri Monitör’e
+// yaz. Dış uçlar 5 V ve GND’ye, orta uç A0’a. Potu seçip çevirince sayı
+// 0 ile 1023 arasında değişir.
+
+void setup() {
+
+}
+
+void loop() {
+
+}
+`,
+    circuit: {
+      parts: [
+        BOARD,
+        { id: 'pot', type: 'potentiometer', position: onBoard(col(10), row.j), rotation: 0 },
+      ],
+      wires: [],
+    },
+  },
+  {
     id: 'pot-pwm',
     week: 2,
-    title: 'Potansiyometre ile parlaklık',
-    summary: 'Potansiyometreyle LED’in parlaklığını ayarla, okunan değeri ve PWM değerini Serial Monitor’e yaz. Pot A0’a, LED PWM’li D9’a.',
+    title: 'Potansiyometre ile LED parlaklığı',
+    summary: 'Potansiyometreyle LED’in parlaklığını ayarla; okunan değeri ve PWM değerini Seri Monitör’e yaz. Pot A0’a, LED 330 Ω dirençle PWM’li D9’a. 0–1023 aralığını map() ile 0–255’e çevir.',
     mode: 'bench',
-    code: `// Görev: Potansiyometreyle LED’in parlaklığını ayarla, okunan değeri ve
-// PWM değerini Serial Monitor’e yaz. Pot A0’a, LED PWM’li D9’a.
+    code: `// Görev: Potansiyometreyle LED’in parlaklığını ayarla; okunan değeri ve
+// PWM değerini Seri Monitör’e yaz. Pot A0’a, LED 330 Ω dirençle PWM’li
+// D9’a. 0–1023 aralığını map() ile 0–255’e çevir.
 
 void setup() {
 
@@ -162,12 +191,12 @@ void loop() {
     id: 'ldr-gece-lambasi',
     week: 2,
     title: 'LDR ile gece lambası',
-    summary: 'Ortam karardığında LED yansın (analogRead 400’ün altı karanlık), ışık değerini Serial’e yaz. LDR ile 10 kΩ direnç bir gerilim bölücü kurar; orta noktaları A0’a, LED D6’ya. Işığı LDR’yi seçip kaydırıcıyla değiştir.',
+    summary: 'Ortam karardığında LED yansın (analogRead 400’ün altı karanlık), ışık değerini Seri Monitör’e yaz. LDR ile 10 kΩ direnç bir gerilim bölücü kurar; orta noktaları A0’a, LED 330 Ω dirençle D6’ya. Işığı LDR’yi seçip kaydırıcıyla değiştir.',
     mode: 'bench',
-    code: `// Görev: Ortam karardığında LED yansın (analogRead 400’ün altı karanlık),
-// ışık değerini Serial’e yaz. LDR ile 10 kΩ direnç bir gerilim bölücü
-// kurar; orta noktaları A0’a, LED D6’ya. Işığı LDR’yi seçip kaydırıcıyla
-// değiştir.
+    code: `// Görev: Ortam karardığında LED yansın (analogRead 400’ün altı
+// karanlık), ışık değerini Seri Monitör’e yaz. LDR ile 10 kΩ direnç bir
+// gerilim bölücü kurar; orta noktaları A0’a, LED 330 Ω dirençle D6’ya.
+// Işığı LDR’yi seçip kaydırıcıyla değiştir.
 
 void setup() {
 
@@ -190,13 +219,40 @@ void loop() {
     inputs: { ldr: { light: 70 } },
   },
   {
+    id: 'mesafe-olcum',
+    week: 2,
+    title: 'HC-SR04 ile mesafe ölçümü',
+    summary: 'HC-SR04 ile mesafeyi santimetre olarak ölçüp Seri Monitör’e yaz; yankı gelmezse “Yanki yok” yaz. TRIG D10’a, ECHO D11’e. Engeli sensörü seçip kaydırıcıyla yaklaştır.',
+    mode: 'bench',
+    code: `// Görev: HC-SR04 ile mesafeyi santimetre olarak ölçüp Seri Monitör’e
+// yaz; yankı gelmezse “Yanki yok” yaz. TRIG D10’a, ECHO D11’e. Engeli
+// sensörü seçip kaydırıcıyla yaklaştır.
+
+void setup() {
+
+}
+
+void loop() {
+
+}
+`,
+    circuit: {
+      parts: [
+        { id: 'sonar', type: 'ultrasonic', position: [-7, -2], rotation: -90 },
+      ],
+      wires: [],
+    },
+    inputs: { sonar: { distance: 35 } },
+  },
+  {
     id: 'mesafe-uyari',
     week: 2,
-    title: 'Mesafe uyarısı',
-    summary: 'HC-SR04 ile mesafeyi ölçüp Serial’e yaz; engel 15 cm’den yakınsa buzzer ötsün. TRIG D10’a, ECHO D11’e, buzzer D6’ya.',
+    title: 'HC-SR04 ile buzzer uyarısı',
+    summary: 'HC-SR04 ile mesafeyi ölçüp Seri Monitör’e yaz; engel 15 cm’den yakınsa aktif buzzer ötsün, yankı yoksa sussun. TRIG D10’a, ECHO D11’e, buzzer D6’ya. Engeli sensörü seçip kaydırıcıyla yaklaştır.',
     mode: 'bench',
-    code: `// Görev: HC-SR04 ile mesafeyi ölçüp Serial’e yaz; engel 15 cm’den yakınsa
-// buzzer ötsün. TRIG D10’a, ECHO D11’e, buzzer D6’ya.
+    code: `// Görev: HC-SR04 ile mesafeyi ölçüp Seri Monitör’e yaz; engel 15 cm’den
+// yakınsa aktif buzzer ötsün, yankı yoksa sussun. TRIG D10’a, ECHO
+// D11’e, buzzer D6’ya. Engeli sensörü seçip kaydırıcıyla yaklaştır.
 
 void setup() {
 
@@ -220,10 +276,11 @@ void loop() {
     id: 'dht11',
     week: 2,
     title: 'DHT11 sıcaklık ve nem',
-    summary: 'DHT11’den sıcaklık ve nemi 2 saniyede bir okuyup Serial Monitor’e yaz. DATA D4’e.',
+    summary: 'DHT11’den sıcaklık ve nemi 2 saniyede bir okuyup Seri Monitör’e yaz; ölçüm geçersizse hata mesajı göster. S (DATA) ucu D4’e.',
     mode: 'bench',
-    code: `// Görev: DHT11’den sıcaklık ve nemi 2 saniyede bir okuyup Serial Monitor’e
-// yaz. DATA D4’e.
+    code: `// Görev: DHT11’den sıcaklık ve nemi 2 saniyede bir okuyup Seri
+// Monitör’e yaz; ölçüm geçersizse hata mesajı göster. S (DATA) ucu
+// D4’e.
 
 void setup() {
 
@@ -241,7 +298,7 @@ void loop() {
   {
     id: 'servo-aci',
     week: 3,
-    title: 'Servo açı kontrolü',
+    title: 'Servo ile 0°, 90° ve 180°',
     summary: 'Servoyu sırayla 0°, 90° ve 180°’ye gönder; her konumda 1 saniye beklesin. Servo sinyali D9’a.',
     mode: 'bench',
     code: `// Görev: Servoyu sırayla 0°, 90° ve 180°’ye gönder; her konumda 1 saniye
@@ -263,7 +320,7 @@ void loop() {
   {
     id: 'servo-pot',
     week: 3,
-    title: 'Servoyu potansiyometreyle çevirmek',
+    title: 'Potansiyometre ile servo',
     summary: 'Potansiyometreyi çevirince servo 0–180° arasında aynı oranda dönsün. Servo sinyali D9’a, pot A0’a.',
     mode: 'bench',
     code: `// Görev: Potansiyometreyi çevirince servo 0–180° arasında aynı oranda
@@ -290,10 +347,11 @@ void loop() {
     id: 'kh09-okuma',
     week: 3,
     title: 'KH-09 ile çizgi algılama',
-    summary: 'KH-09’un çıkışını D2’den okuyup Serial Monitor’e yaz. Açık zeminde ve siyah çizgide hangi değeri verdiğini bul; zemini sensörü seçip değiştir.',
+    summary: 'KH-09’un çıkışını D2’den okuyup Seri Monitör’e yaz. Açık zeminde ve siyah çizgide hangi değeri verdiğini bul; zemini sensörü seçip değiştir.',
     mode: 'bench',
-    code: `// Görev: KH-09’un çıkışını D2’den okuyup Serial Monitor’e yaz. Açık zeminde
-// ve siyah çizgide hangi değeri verdiğini bul; zemini sensörü seçip değiştir.
+    code: `// Görev: KH-09’un çıkışını D2’den okuyup Seri Monitör’e yaz. Açık
+// zeminde ve siyah çizgide hangi değeri verdiğini bul; zemini sensörü
+// seçip değiştir.
 
 void setup() {
 
@@ -312,11 +370,10 @@ void loop() {
     id: 'kh09-servo',
     week: 3,
     title: 'KH-09 ile servo',
-    summary: 'KH-09 siyah çizgiyi görünce servo 30°’ye, açık zeminde 130°’ye gitsin. Sensör D2’ye, servo sinyali D9’a. Kodu oku(), kararVer() ve hareketEt() fonksiyonlarına böl.',
+    summary: 'KH-09 siyah çizgiyi görünce servo 30°’ye, açık zeminde 130°’ye gitsin. Sensör D2’ye, servo sinyali D9’a.',
     mode: 'bench',
     code: `// Görev: KH-09 siyah çizgiyi görünce servo 30°’ye, açık zeminde 130°’ye
-// gitsin. Sensör D2’ye, servo sinyali D9’a. Kodu oku(), kararVer() ve
-// hareketEt() fonksiyonlarına böl.
+// gitsin. Sensör D2’ye, servo sinyali D9’a.
 
 void setup() {
 
@@ -337,11 +394,12 @@ void loop() {
   {
     id: 'ir-rgb',
     week: 3,
-    title: 'KH-09 ile RGB LED',
-    summary: 'IR sensör siyah çizgiyi görünce RGB LED kırmızı, beyaz zeminde yeşil yansın. Sensör D2’ye; R, G, B uçları D11, D10, D9’a.',
+    title: 'KH-09 ile RGB LED (isteğe bağlı)',
+    summary: 'KH-09 siyah çizgiyi görünce RGB LED kırmızı, açık zeminde yeşil yansın. Sensör D2’ye; kırmızı D11’e, yeşil D10’a, mavi D9’a, her renk ayrı 330 Ω dirençle.',
     mode: 'bench',
-    code: `// Görev: IR sensör siyah çizgiyi görünce RGB LED kırmızı, beyaz zeminde
-// yeşil yansın. Sensör D2’ye; R, G, B uçları D11, D10, D9’a.
+    code: `// Görev: KH-09 siyah çizgiyi görünce RGB LED kırmızı, açık zeminde
+// yeşil yansın. Sensör D2’ye; kırmızı D11’e, yeşil D10’a, mavi D9’a,
+// her renk ayrı 330 Ω dirençle.
 
 void setup() {
 
@@ -365,7 +423,7 @@ void loop() {
   },
   {
     id: 'yedi-segment',
-    week: 3,
+    week: 6,
     title: '7 segment sayaç',
     summary: 'Gösterge her saniye 0’dan 9’a kadar saysın. a–g segmentleri D2–D8’e; COM, 330 Ω dirençle GND’ye.',
     mode: 'bench',
@@ -391,15 +449,45 @@ void loop() {
     },
   },
   {
+    id: 'tek-motor',
+    week: 4,
+    title: 'Tek motorla ileri, dur, geri',
+    summary: 'L298N ile tek motoru 1 saniye ileri, sonra dur, 1 saniye geri, sonra dur komutlarıyla çalıştır; hız PWM 180. Motor OUT1–OUT2’ye; ENA D5, IN1 D8, IN2 D9. Motoru 4×AA pil besler: + ucu L298N’in VS (+12V) ucuna, − ucu GND’sine; GND’yi Arduino GND’siyle ortakla.',
+    mode: 'bench',
+    code: `// Görev: L298N ile tek motoru 1 saniye ileri, sonra dur, 1 saniye geri,
+// sonra dur komutlarıyla çalıştır; hız PWM 180. Motor OUT1–OUT2’ye; ENA
+// D5, IN1 D8, IN2 D9. Motoru 4×AA pil besler: + ucu L298N’in VS (+12V)
+// ucuna, − ucu GND’sine; GND’yi Arduino GND’siyle ortakla.
+
+void setup() {
+
+}
+
+void loop() {
+
+}
+`,
+    circuit: {
+      parts: [
+        { id: 'driver', type: 'motorDriver', position: [0, -9.5], rotation: 180 },
+        { id: 'motorL', type: 'ttMotor', position: [-9.5, -9.5], rotation: -90 },
+        { id: 'pil', type: 'battery', position: [9.5, -3], rotation: 0 },
+      ],
+      wires: [],
+    },
+  },
+  {
     id: 'motorlar',
     week: 4,
-    title: 'L298N ile iki motor',
-    summary: 'Motorları sırayla ileri, geri, sağa, sola döndür ve durdur; her adımı Serial’e yaz. Sol motor OUT1–OUT2’ye, sağ motor OUT3–OUT4’e; ENA D5, IN1 D8, IN2 D9, ENB D6, IN3 D10, IN4 D11. Motorları 4×AA pil besler: + ucu L298N’in +12V’una, − ucu GND’sine; GND’yi Arduino GND’siyle ortakla.',
+    title: 'İki motoru fonksiyonla yönet',
+    summary: 'İki motoru sırayla ileri, dur, geri, sola, sağa ve dur komutlarıyla çalıştır; hepsini sur(sol, sag) fonksiyonuyla yönet: işaret yönü, mutlak değer PWM’i belirlesin. Sol motor OUT1–OUT2’ye, sağ motor OUT3–OUT4’e; ENA D5, IN1 D8, IN2 D9, ENB D6, IN3 D10, IN4 D11. Motorları 4×AA pil besler: + ucu L298N’in VS (+12V) ucuna, − ucu GND’sine; GND’yi Arduino GND’siyle ortakla.',
     mode: 'bench',
-    code: `// Görev: Motorları sırayla ileri, geri, sağa, sola döndür ve durdur; her
-// adımı Serial’e yaz. Sol motor OUT1–OUT2’ye, sağ motor OUT3–OUT4’e; ENA D5,
-// IN1 D8, IN2 D9, ENB D6, IN3 D10, IN4 D11. Motorları 4×AA pil besler: + ucu
-// L298N’in +12V’una, − ucu GND’sine; GND’yi Arduino GND’siyle ortakla.
+    code: `// Görev: İki motoru sırayla ileri, dur, geri, sola, sağa ve dur
+// komutlarıyla çalıştır; hepsini sur(sol, sag) fonksiyonuyla yönet:
+// işaret yönü, mutlak değer PWM’i belirlesin. Sol motor OUT1–OUT2’ye,
+// sağ motor OUT3–OUT4’e; ENA D5, IN1 D8, IN2 D9, ENB D6, IN3 D10, IN4
+// D11. Motorları 4×AA pil besler: + ucu L298N’in VS (+12V) ucuna, − ucu
+// GND’sine; GND’yi Arduino GND’siyle ortakla.
 
 void setup() {
 
