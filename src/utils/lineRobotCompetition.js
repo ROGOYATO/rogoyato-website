@@ -16,6 +16,7 @@ export const lineRobotCompetition = {
     { place: 2, name: 'Bal-istik Füze', total: '157 sn', detail: 'Kolay 42,8 · Orta 56,6 · Zor 57,6 (üçünü de bitirdi)' },
     { place: 3, name: 'JetBot', total: '678,7 sn', detail: 'Kolay 222,6 · Orta 224,9 · Zor 231,2' },
   ],
+  resultsNote: 'Parkur süreleri 0,1 saniyeye yuvarlanarak gösterilir; toplam, yuvarlanmamış sürelerden hesaplandığı için 0,1 saniye farklı görünebilir.',
   facts: [
     { label: 'Hazırlık', value: 'Yarış gününe kadar', detail: 'Katılımcıların kendi zamanında' },
     { label: 'Yarış günü', value: '28 Kasım 2026 Cumartesi', detail: 'Sıralama turları 15:00’te' },
@@ -24,7 +25,7 @@ export const lineRobotCompetition = {
   ],
   // When things happen; `highlight` marks what participants must not miss.
   beforeRaceDay:
-    'Robotunu kendi zamanında, istediğin yerde kur, kodla ve dene. Teknik sorularını eğitim WhatsApp grubundan sorabilirsin. Robot yarış günü sıfırdan yapılmaz; hazır getirilir.',
+    'Yarışmacılar robotlarını kendi zamanlarında, istedikleri yerde kurup kodladı ve denedi; teknik sorular eğitim WhatsApp grubundan sorulabildi. Yarış gününe hazır robotla gelindi.',
   dayPlan: [
     { time: '09:30-10:00', title: 'Hazırlık', text: 'Yarış alanının hazırlanması (ROGOYATO ekibi).' },
     { time: '10:00-14:45', title: 'Teknik danışma ve pist denemesi', text: 'Yarışmacılar eğitmenlere teknik sorularını sorar; pistler kurulduktan sonra deneme sürüşü yapar.' },
@@ -126,15 +127,14 @@ export const lineRobotCompetition = {
     { place: 3, title: 'Üçüncülük', trophy: 'Microbot', image: 'yarisma/cizgi-izleyen-robot/kupa-microbot.webp' },
   ],
   faq: [
-    { q: 'Arduino Eğitimi’ne katılmadım, katılabilir miyim?', a: 'Evet, yarışma herkese açık ve herkes aynı sıralamada yarışır. Robot, Malzemeler bölümündeki parçalarla ya da eşdeğerleriyle kurulur.' },
-    { q: 'Takım olarak katılabilir miyim?', a: 'Evet. Tek başına ya da en fazla üç kişilik bir takımla katılabilirsin; bir kişi yalnızca bir takımda yer alabilir.' },
-    { q: 'Robotu nerede ve ne zaman yapacağım?', a: 'Robotunu yarış gününe kadar kendi zamanında, istediğin yerde hazırlarsın. Yarış gününe tamamlanmış robotla gelinir; robotlar yarış günü sıfırdan yapılmaz.' },
-    { q: 'Takıldığım yerde yardım alabilir miyim?', a: 'Hazırlık haftasında teknik sorularını eğitim WhatsApp grubundan sorabilirsin. Yarış günü 10:00-14:45 arasında yarış alanında eğitmenler teknik sorunlarda yardım eder; kod yazmaz ve taktik vermez.' },
-    { q: 'Parkur nasıl olacak?', a: 'Üç parkur var: Kolay (5,8 m), Orta (8,7 m) ve Zor (9,8 m); çizimleri Şartname’nin Parkur bölümünde. Parkurlar beyaz kâğıda gerçek boyutunda basılır, çizgi 19 mm genişliğinde siyahtır. Zor parkurda çizgi kendisiyle kesişir; kesişmede robot düz devam eder.' },
-    { q: 'Yarışma nerede yapılacak?', a: 'Yarışma TOBB ETÜ’de, Sosyal Tesisler Binası’nda (ST-1) yapılacak. Gün boyunca çay ve kahve ikramı olacak.' },
-    { q: 'Malzemelerim yanımda değilken nasıl çalışırım?', a: 'Sitemizdeki Arduino simülatöründe yarışmanın üç parkuru da var; robot kodunun genel mantığını orada kurabilirsin. Simülatör yaklaşık bir modeldir, hız ve ayarları gerçek robotta yeniden denemelisin.' },
-    { q: 'Robot bitişte durmalı mı?', a: 'Hayır. Robot, önü başlangıç/bitiş çizgisine hizalı olarak başlar; turu tamamlayıp önü çizgiyi yeniden geçtiğinde hakem kronometreyi durdurur ve robotunu alırsın. Kesişmelerde üç sensör birden siyah görebilir; bu durumda robotun düz devam etmesi gerekir, durursa deneme orada biter.' },
-    { q: 'Sıralama nasıl belirlenir?', a: 'Her parkurda üç deneme hakkın var ve en iyisi sayılır. Bitirdiğin parkurda süren sayılır; bitiremediğin parkurda 120 + 120 × (1 - ilerleme oranı) saniye sayılır, yani 120 ile 240 saniye arası: ne kadar ilerlersen o kadar az. Bütün parkurların süreleri toplanır, toplamı en az olan birinci olur. Şartnamenin 5. maddesinde örnek bir hesap var. Final yapılmaz; ilk üçe kupa verilir.' },
+    { q: 'Yarışmaya kimler katılabildi?', a: 'Yarışma herkese açıktı; Arduino Eğitimi’ne katılmamış olanlar da yarışabildi ve herkes aynı sıralamada yer aldı. Tek başına ya da en fazla üç kişilik takımlarla katılındı; bir kişi yalnızca bir takımda yer alabildi.' },
+    { q: 'Robotlar nerede ve ne zaman hazırlandı?', a: 'Yarışmacılar robotlarını Malzemeler bölümündeki parçalarla ya da eşdeğerleriyle, yarış gününe kadar kendi zamanlarında hazırladı. Yarış gününe tamamlanmış robotla gelindi.' },
+    { q: 'Teknik destek nasıl verildi?', a: 'Hazırlık haftasında sorular eğitim WhatsApp grubundan sorulabildi. Yarış günü 10:00-14:45 arası eğitmenlerin teknik desteğine ayrıldı; eğitmenler kod yazmadı ve taktik vermedi.' },
+    { q: 'Parkurlar nasıldı?', a: 'Üç parkur vardı: Kolay (5,8 m), Orta (8,7 m) ve Zor (9,8 m); çizimleri Şartname’nin Parkur bölümünde. Parkurlar beyaz kâğıda gerçek boyutunda basıldı, çizgi 19 mm genişliğinde siyahtı. Zor parkurda çizgi kendisiyle kesişiyordu; kesişmede robotun düz devam etmesi gerekiyordu.' },
+    { q: 'Yarışma nerede yapıldı?', a: 'Yarışma TOBB ETÜ’de, Sosyal Tesisler Binası’nda (ST-1) yapıldı. Gün boyunca çay ve kahve ikramı vardı.' },
+    { q: 'Parkurları hâlâ deneyebilir miyim?', a: 'Evet. Sitemizdeki Arduino simülatöründe yarışmanın üç parkuru da var; robot kodunu orada deneyebilirsin. Simülatör yaklaşık bir modeldir, hız ve ayarlar gerçek robotta farklı çıkabilir.' },
+    { q: 'Robotların bitişte durması gerekiyor muydu?', a: 'Hayır. Robot, önü başlangıç/bitiş çizgisine hizalı olarak başladı; turu tamamlayıp önü çizgiyi yeniden geçtiğinde hakem kronometreyi durdurdu. Kesişmelerde üç sensör birden siyah görebildiği için “üç sensör de siyahsa dur” gibi bir kod robotu yarı yolda durdurabilirdi.' },
+    { q: 'Sıralama nasıl belirlendi?', a: 'Her parkurda üç deneme hakkı vardı ve en iyisi sayıldı. Bitirilen parkurda süre, bitirilemeyen parkurda 120 + 120 × (1 - ilerleme oranı) saniye, yani 120 ile 240 saniye arası sayıldı. Üç parkurun süreleri toplandı, toplamı en az olan birinci oldu. Şartnamenin 5. maddesinde örnek bir hesap var. Final yapılmadı; ilk üçe kupa verildi.' },
   ],
   contact: [
     { label: 'E-posta', value: 'eturogoyato@gmail.com', href: 'mailto:eturogoyato@gmail.com' },

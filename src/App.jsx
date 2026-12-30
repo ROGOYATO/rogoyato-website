@@ -1,8 +1,11 @@
 import { Mail, Moon, Sun } from 'lucide-react'
+import { useEffect } from 'react'
 import { FaInstagram, FaLinkedinIn } from 'react-icons/fa'
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import ArduinoMenu from './components/ArduinoMenu'
 import InteractivePattern from './components/InteractivePattern'
 import useTheme from './hooks/useTheme'
+import { navItemClass } from './utils/navItemClass'
 
 const navLinks = [
   { to: '/', label: 'Ana Sayfa' },
@@ -10,41 +13,46 @@ const navLinks = [
   { to: '/etkinlikler', label: 'Etkinlikler' },
   { to: '/ekip', label: 'Ekibimiz' },
   { to: '/basarilar', label: 'Başarılar' },
-  { to: '/arduino', label: 'Arduino Eğitimi' },
+  { menu: ArduinoMenu, to: '/arduino' },
+  { to: '/arduino/simulator', label: 'Simülatör' },
   { to: '/yarisma/cizgi-izleyen-robot', label: 'Robot Yarışması' },
 ]
 
 function App() {
   const { theme, toggleTheme } = useTheme()
+  const { pathname } = useLocation()
+  // The training pages have their own backdrop; the simulator also takes the
+  // whole width.
+  const inArduino = pathname === '/arduino' || pathname.startsWith('/arduino/')
+  const inSimulator = pathname === '/arduino/simulator'
+
+  useEffect(() => {
+    if (inArduino) window.scrollTo(0, 0)
+  }, [inArduino, pathname])
 
   return (
-    <div className="relative min-h-screen overflow-hidden text-slate-800 dark:text-slate-100">
-      <InteractivePattern />
+    <div className={`relative flex min-h-screen flex-col overflow-hidden text-slate-800 dark:text-slate-100 ${inArduino ? 'arduino-board' : ''}`}>
+      {inArduino ? null : <InteractivePattern />}
 
       <header className="sticky top-0 z-30 border-b print:hidden border-slate-200/90 bg-white/85 backdrop-blur-xl dark:border-cyan-500/20 dark:bg-zinc-950/80">
         <div className="mx-auto flex w-full max-w-6xl justify-center px-4 py-4 sm:px-6 lg:px-8">
           <nav className="flex flex-wrap items-center justify-center gap-2 text-sm sm:text-[0.95rem]">
-            {navLinks.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  [
-                    'rounded-full px-3 py-2 transition',
-                    isActive
-                      ? 'bg-cyan-500/15 text-cyan-700 dark:bg-cyan-400/20 dark:text-cyan-100'
-                      : 'text-slate-700 hover:bg-slate-200/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white',
-                  ].join(' ')
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {navLinks.map((item) =>
+              item.menu ? (
+                <item.menu key={item.to} />
+              ) : (
+                <NavLink key={item.to} to={item.to} className={({ isActive }) => navItemClass(isActive)}>
+                  {item.label}
+                </NavLink>
+              ),
+            )}
           </nav>
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      {/* No z-index over the training pages: the simulator's dialogs have to
+          cover the header. */}
+      <main className={`w-full flex-1 ${inSimulator ? 'px-3 py-3 sm:px-4' : 'mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8'} ${inArduino ? '' : 'relative z-10'}`}>
         <Outlet />
       </main>
 

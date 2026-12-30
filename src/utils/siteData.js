@@ -17,6 +17,7 @@ export const events = [
       'Birinci sarhoş üç parkuru da bitirerek toplam 66,9 saniye aldı; Bal-istik Füze üç parkuru da bitirerek 157 saniyeyle ikinci, JetBot 678,7 saniyeyle üçüncü oldu. Dereceye girenlere ödül sponsorumuz Westonya’nın 3B baskı kupaları verildi.',
     ],
     results: lineRobotCompetition.results,
+    resultsNote: lineRobotCompetition.resultsNote,
     coverImage: 'events/2026-11-28-cizgi-izleyen-robot/cover.webp',
     galleryImages: [
       'events/2026-11-28-cizgi-izleyen-robot/gallery-01.webp',
@@ -59,9 +60,9 @@ export const events = [
     status: 'closed',
     requiresApplication: false,
     summary:
-      'Dört hafta boyunca cumartesi günleri, Arduino’yu hiç bilmeyenlerin ilk koddan iki motorlu robot kontrolüne kadar ilerlediği uygulamalı eğitim.',
+      'Arduino’yu hiç bilmeyenlerin, dört cumartesi dersinde ilk koddan iki motorun kontrolüne kadar ilerlediği uygulamalı eğitim.',
     body: [
-      '2026 Güz döneminde dört hafta süren Arduino Eğitimi’nde katılımcılar her cumartesi 14:45-16:45 arasında TM 218’de bir araya geldi.',
+      '2026 Güz döneminde dört haftalık Arduino Eğitimi’nde katılımcılar cumartesi günleri 14:45-16:45 arasında TM 218’de bir araya geldi.',
       'Eğitimde Arduino IDE kurulumu ve ilk programlardan başlanarak breadboard devreleri, dijital ve analog girişler, PWM, HC-SR04, LDR, DHT11 ve KH-09 sensörleri, SG90 servo ve L298N ile iki DC motorun kontrolü uygulamalı olarak işlendi.',
       'Katılımcılar dersler arasında sitemizdeki tarayıcı tabanlı Arduino simülatörüyle pratik yaptı. Eğitimin ardından 28 Kasım’da Çizgi İzleyen Robot Yarışması yapıldı.',
     ],
@@ -258,7 +259,7 @@ export const teamTracks = [
   {
     name: 'Savaşan İHA Takımı',
     focus: 'Otonom uçuş, hedef tespiti ve kilitlenme yapabilen İHA sistemleri',
-    url: 'https://rogoyato.github.io/ikarus/',
+    url: 'https://ikarus-iha.com',
   },
   {
     name: 'Nörobotik',

@@ -5,7 +5,6 @@ import './index.css'
 import App from './App.jsx'
 import AboutPage from './pages/AboutPage.jsx'
 import ArduinoHomePage from './pages/arduino/ArduinoHomePage.jsx'
-import ArduinoLayout from './pages/arduino/ArduinoLayout.jsx'
 import ArduinoMaterialsPage from './pages/arduino/ArduinoMaterialsPage.jsx'
 import ArduinoWeekPage from './pages/arduino/ArduinoWeekPage.jsx'
 import LazySimulatorPage from './pages/arduino/simulator/LazySimulatorPage.jsx'
@@ -35,15 +34,6 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/arduino" element={<ArduinoLayout />}>
-          <Route index element={<ArduinoHomePage />} />
-          <Route path="hafta/:week" element={<ArduinoWeekPage />} />
-          {/* The competition moved out of the training; old links still work. */}
-          <Route path="yarisma" element={<Navigate to="/yarisma/cizgi-izleyen-robot" replace />} />
-          <Route path="malzemeler" element={<ArduinoMaterialsPage />} />
-          <Route path="simulator" element={<LazySimulatorPage />} />
-          <Route path="*" element={<Navigate to="/arduino" replace />} />
-        </Route>
         <Route path="/" element={<App />}>
           <Route index element={<HomePage />} />
           <Route path="hakkimizda" element={<AboutPage />} />
@@ -51,6 +41,15 @@ createRoot(document.getElementById('root')).render(
           <Route path="etkinlikler" element={<EventsPage />} />
           <Route path="etkinlikler/:eventId" element={<EventDetailPage />} />
           <Route path="etkinlikler/:eventId/basvuru" element={<EventApplyPage />} />
+          <Route path="arduino">
+            <Route index element={<ArduinoHomePage />} />
+            <Route path="hafta/:week" element={<ArduinoWeekPage />} />
+            {/* The competition moved out of the training; old links still work. */}
+            <Route path="yarisma" element={<Navigate to="/yarisma/cizgi-izleyen-robot" replace />} />
+            <Route path="malzemeler" element={<ArduinoMaterialsPage />} />
+            <Route path="simulator" element={<LazySimulatorPage />} />
+            <Route path="*" element={<Navigate to="/arduino" replace />} />
+          </Route>
           <Route path="basarilar" element={<CompetitionsPage />} />
           <Route path="yarisma/cizgi-izleyen-robot" element={<LineRobotCompetitionPage />} />
           <Route path="ekip" element={<TeamPage />} />
