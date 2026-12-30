@@ -28,7 +28,7 @@ export const arduinoTraining = {
 export const arduinoCodingGuide = {
   file: 'arduino-sunumlari/kodlama-kavramlari.pdf',
   title: 'Arduino kodlama kavramları',
-  info: '31 sayfa · PDF · 0,3 MB',
+  info: '25 konu · 62 sayfa · PDF · 0,3 MB',
 }
 
 export const arduinoWeeks = [
