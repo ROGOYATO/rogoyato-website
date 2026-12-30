@@ -1,7 +1,7 @@
 // The line-following robot competition: its own event, apart from the
 // Arduino training whose participants take part.
 export const lineRobotCompetition = {
-  // An attempt's time limit; an unfinished track counts this + this × (1 − progress).
+  // An attempt's time limit; an unfinished track counts this + this × (1 - progress).
   attemptSeconds: 120,
   title: 'Çizgi İzleyen Robot Yarışması',
   path: '/yarisma/cizgi-izleyen-robot',
@@ -26,12 +26,12 @@ export const lineRobotCompetition = {
   beforeRaceDay:
     'Robotunu kendi zamanında, istediğin yerde kur, kodla ve dene. Teknik sorularını eğitim WhatsApp grubundan sorabilirsin. Robot yarış günü sıfırdan yapılmaz; hazır getirilir.',
   dayPlan: [
-    { time: '09:30–10:00', title: 'Hazırlık', text: 'Yarış alanının hazırlanması (ROGOYATO ekibi).' },
-    { time: '10:00–14:45', title: 'Teknik danışma ve pist denemesi', text: 'Yarışmacılar eğitmenlere teknik sorularını sorar; pistler kurulduktan sonra deneme sürüşü yapar.' },
-    { time: '14:45–15:00', title: 'Yoklama ve açılış', text: 'Robotların ve yarışmacıların kaydı, kuralların hatırlatılması.' },
-    { time: '15:00–16:15', title: 'Sıralama turları', text: 'Her robot sırayla piste çıkar; her parkurda en fazla üç deneme.' },
-    { time: '16:15–16:30', title: 'Sonuçların açıklanması', text: 'Derecelerin hesaplanması ve açıklanması.' },
-    { time: '16:30–16:45', title: 'Ödül töreni ve kapanış', text: 'İlk üç dereceye kupaların verilmesi, toplu fotoğraf.' },
+    { time: '09:30-10:00', title: 'Hazırlık', text: 'Yarış alanının hazırlanması (ROGOYATO ekibi).' },
+    { time: '10:00-14:45', title: 'Teknik danışma ve pist denemesi', text: 'Yarışmacılar eğitmenlere teknik sorularını sorar; pistler kurulduktan sonra deneme sürüşü yapar.' },
+    { time: '14:45-15:00', title: 'Yoklama ve açılış', text: 'Robotların ve yarışmacıların kaydı, kuralların hatırlatılması.' },
+    { time: '15:00-16:15', title: 'Sıralama turları', text: 'Her robot sırayla piste çıkar; her parkurda en fazla üç deneme.' },
+    { time: '16:15-16:30', title: 'Sonuçların açıklanması', text: 'Derecelerin hesaplanması ve açıklanması.' },
+    { time: '16:30-16:45', title: 'Ödül töreni ve kapanış', text: 'İlk üç dereceye kupaların verilmesi, toplu fotoğraf.' },
   ],
   // The regulation, article by article.
   rules: [
@@ -49,7 +49,7 @@ export const lineRobotCompetition = {
       title: 'Hazırlık ve destek',
       items: [
         'Robot, yarış gününe kadar yarışmacıların kendi zamanında hazırlanır; montaj, kablolama ve kod yarış gününden önce tamamlanmış olmalıdır.',
-        'Yarış günü 10:00–14:45 arasında yarış alanında eğitmenlerden teknik destek alınabilir: arızalı bağlantı, yüklenmeyen kod, çalışmayan sensör gibi sorunlarda yardım edilir.',
+        'Yarış günü 10:00-14:45 arasında yarış alanında eğitmenlerden teknik destek alınabilir: arızalı bağlantı, yüklenmeyen kod, çalışmayan sensör gibi sorunlarda yardım edilir.',
         'Eğitmenler kod yazmaz, hazır çözüm ya da yarış taktiği vermez.',
         'Sitemizdeki Arduino simülatörü, robot kodunun genel mantığını kurmak için kullanılabilir.',
       ],
@@ -67,17 +67,17 @@ export const lineRobotCompetition = {
     {
       title: 'Parkur',
       figures: [
-        { image: 'yarisma/cizgi-izleyen-robot/parkur-kolay.svg', caption: 'Şekil 1 – Kolay parkur: 5,8 m, geniş virajlar.' },
-        { image: 'yarisma/cizgi-izleyen-robot/parkur-orta.svg', caption: 'Şekil 2 – Orta parkur: 8,7 m, saç tokası virajlar ve bir dalga.' },
-        { image: 'yarisma/cizgi-izleyen-robot/parkur-zor.svg', caption: 'Şekil 3 – Zor parkur: 9,8 m, dar saç tokaları, keskin kırılmalar, dalgalar ve kesişme.' },
+        { image: 'yarisma/cizgi-izleyen-robot/parkur-kolay.svg', caption: 'Şekil 1 - Kolay parkur: 5,8 m, geniş virajlar.' },
+        { image: 'yarisma/cizgi-izleyen-robot/parkur-orta.svg', caption: 'Şekil 2 - Orta parkur: 8,7 m, saç tokası virajlar ve bir dalga.' },
+        { image: 'yarisma/cizgi-izleyen-robot/parkur-zor.svg', caption: 'Şekil 3 - Zor parkur: 9,8 m, dar saç tokaları, keskin kırılmalar, dalgalar ve kesişme.' },
       ],
       items: [
-        'Yarışmada üç parkur var: Kolay, Orta ve Zor (Şekil 1–3). Her robot üç parkurda da yarışır. Şekillerdeki kareler 10 cm’dir; şekle tıklayınca büyük hâli açılır.',
+        'Yarışmada üç parkur var: Kolay, Orta ve Zor (Şekil 1-3). Her robot üç parkurda da yarışır. Şekillerdeki kareler 10 cm’dir; şekle tıklayınca büyük hâli açılır.',
         'Parkurlar beyaz kâğıda gerçek boyutunda basılır; çizgi 19 mm genişliğinde siyahtır. Kolay parkur yaklaşık 1,7 m × 1,0 m, Orta 1,4 m × 1,6 m, Zor 1,4 m × 2,0 m’lik bir alan kaplar.',
         'Başlangıç ve bitiş, kareli çizgiyle işaretli aynı yerdir; robot oktaki yönde gider.',
         'Zor parkurda çizgi kendisiyle dik açıyla kesişir; kesişme noktasında robot düz devam eder.',
         'Üç parkur sitemizdeki Arduino simülatöründe de var (Yarışma: Kolay, Orta, Zor); kodunu yarıştan önce orada deneyebilirsin. Simülatör gerçeğin yaklaşık bir modelidir; gerçek robotta hız ve ayarlar farklı çıkabilir.',
-        'Yarış günü 10:00–14:45 arasında, pistler kurulduktan sonra yarış alanında deneme sürüşü yapılabilir.',
+        'Yarış günü 10:00-14:45 arasında, pistler kurulduktan sonra yarış alanında deneme sürüşü yapılabilir.',
       ],
     },
     {
@@ -97,7 +97,7 @@ export const lineRobotCompetition = {
         'Robotun bitişte kendiliğinden durması gerekmez; süreyi hakem kronometreyle ölçer ve robot çizgiyi geçtikten sonra yarışmacı robotunu alır. Kesişmelerde üç sensör birden siyah görebileceğinden, “üç sensör de siyahsa dur” gibi bir kod robotu yarı yolda durdurabilir.',
         'Bitirememe: Robot çizgiyi tamamen kaybedip parkurdan çıkarsa, çizgiden ayrılıp parkurun başka bir yerine atlarsa (örneğin saç tokasında yandaki çizgiye geçip kısa yoldan keserse), bir kesişmede düz gitmek yerine sağa ya da sola dönüp kesişen çizgiye geçerse, deneme sırasında robota dokunulursa ya da 120 saniye dolarsa deneme biter. Robotun çizgiyi bir an kaçırıp aynı yerden yeniden çizgiye dönmesi denemeyi bitirmez. Denemenin sonucu ilerleme oranıdır: robotun çizgiyi izleyerek ulaştığı son noktaya kadar parkur boyunca gittiği yolun, parkurun tüm uzunluğuna oranı (örneğin parkurun dörtte üçü = 0,75). Robot çizgiden ayrıldıysa ya da atladıysa çizgiden ayrıldığı ilk nokta esas alınır; atladıktan sonra gittiği yol sayılmaz. İlerleme oranını hakem belirler; sitedeki Puan Hesaplayıcı’da robotun ayrıldığı nokta parkur çiziminde işaretlenerek hesaplanabilir.',
         'Her robotun her parkurda üç deneme hakkı vardır; her parkurda robotun en iyi denemesi sayılır. Bitiren deneme bitiremeyenden, iki bitirmeden süresi kısa olan, iki bitirememeden ilerleme oranı yüksek olan daha iyidir.',
-        'Parkur süresi: Bitirilen parkurda en iyi denemenin süresidir. Bitirilemeyen parkurda 120 + 120 × (1 − ilerleme oranı) saniyedir; yani bitirilemeyen bir parkur, ne kadar ilerlendiyse o kadar az olmak üzere 120 ile 240 saniye arasında sayılır. Hiç deneme yapılmayan parkur 240 saniyedir.',
+        'Parkur süresi: Bitirilen parkurda en iyi denemenin süresidir. Bitirilemeyen parkurda 120 + 120 × (1 - ilerleme oranı) saniyedir; yani bitirilemeyen bir parkur, ne kadar ilerlendiyse o kadar az olmak üzere 120 ile 240 saniye arasında sayılır. Hiç deneme yapılmayan parkur 240 saniyedir.',
         'Toplam süre, robotun bütün parkurlardaki parkur sürelerinin toplamıdır. Sıralama toplam süreye göre yapılır; toplam süresi en az olan birinci olur (bkz. örnek).',
         'Denemeler arasında kod, ayar ve pil değiştirilebilir; sırası gelen robotun en geç 2 dakika içinde piste çıkması gerekir.',
       ],
@@ -129,12 +129,12 @@ export const lineRobotCompetition = {
     { q: 'Arduino Eğitimi’ne katılmadım, katılabilir miyim?', a: 'Evet, yarışma herkese açık ve herkes aynı sıralamada yarışır. Robot, Malzemeler bölümündeki parçalarla ya da eşdeğerleriyle kurulur.' },
     { q: 'Takım olarak katılabilir miyim?', a: 'Evet. Tek başına ya da en fazla üç kişilik bir takımla katılabilirsin; bir kişi yalnızca bir takımda yer alabilir.' },
     { q: 'Robotu nerede ve ne zaman yapacağım?', a: 'Robotunu yarış gününe kadar kendi zamanında, istediğin yerde hazırlarsın. Yarış gününe tamamlanmış robotla gelinir; robotlar yarış günü sıfırdan yapılmaz.' },
-    { q: 'Takıldığım yerde yardım alabilir miyim?', a: 'Hazırlık haftasında teknik sorularını eğitim WhatsApp grubundan sorabilirsin. Yarış günü 10:00–14:45 arasında yarış alanında eğitmenler teknik sorunlarda yardım eder; kod yazmaz ve taktik vermez.' },
+    { q: 'Takıldığım yerde yardım alabilir miyim?', a: 'Hazırlık haftasında teknik sorularını eğitim WhatsApp grubundan sorabilirsin. Yarış günü 10:00-14:45 arasında yarış alanında eğitmenler teknik sorunlarda yardım eder; kod yazmaz ve taktik vermez.' },
     { q: 'Parkur nasıl olacak?', a: 'Üç parkur var: Kolay (5,8 m), Orta (8,7 m) ve Zor (9,8 m); çizimleri Şartname’nin Parkur bölümünde. Parkurlar beyaz kâğıda gerçek boyutunda basılır, çizgi 19 mm genişliğinde siyahtır. Zor parkurda çizgi kendisiyle kesişir; kesişmede robot düz devam eder.' },
     { q: 'Yarışma nerede yapılacak?', a: 'Yarışma TOBB ETÜ’de, Sosyal Tesisler Binası’nda (ST-1) yapılacak. Gün boyunca çay ve kahve ikramı olacak.' },
     { q: 'Malzemelerim yanımda değilken nasıl çalışırım?', a: 'Sitemizdeki Arduino simülatöründe yarışmanın üç parkuru da var; robot kodunun genel mantığını orada kurabilirsin. Simülatör yaklaşık bir modeldir, hız ve ayarları gerçek robotta yeniden denemelisin.' },
     { q: 'Robot bitişte durmalı mı?', a: 'Hayır. Robot, önü başlangıç/bitiş çizgisine hizalı olarak başlar; turu tamamlayıp önü çizgiyi yeniden geçtiğinde hakem kronometreyi durdurur ve robotunu alırsın. Kesişmelerde üç sensör birden siyah görebilir; bu durumda robotun düz devam etmesi gerekir, durursa deneme orada biter.' },
-    { q: 'Sıralama nasıl belirlenir?', a: 'Her parkurda üç deneme hakkın var ve en iyisi sayılır. Bitirdiğin parkurda süren sayılır; bitiremediğin parkurda 120 + 120 × (1 − ilerleme oranı) saniye sayılır, yani 120 ile 240 saniye arası: ne kadar ilerlersen o kadar az. Bütün parkurların süreleri toplanır, toplamı en az olan birinci olur. Şartnamenin 5. maddesinde örnek bir hesap var. Final yapılmaz; ilk üçe kupa verilir.' },
+    { q: 'Sıralama nasıl belirlenir?', a: 'Her parkurda üç deneme hakkın var ve en iyisi sayılır. Bitirdiğin parkurda süren sayılır; bitiremediğin parkurda 120 + 120 × (1 - ilerleme oranı) saniye sayılır, yani 120 ile 240 saniye arası: ne kadar ilerlersen o kadar az. Bütün parkurların süreleri toplanır, toplamı en az olan birinci olur. Şartnamenin 5. maddesinde örnek bir hesap var. Final yapılmaz; ilk üçe kupa verilir.' },
   ],
   contact: [
     { label: 'E-posta', value: 'eturogoyato@gmail.com', href: 'mailto:eturogoyato@gmail.com' },

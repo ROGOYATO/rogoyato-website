@@ -16,23 +16,23 @@ const INFO = {
   CH340: 'CH340G · USB ile seri port arasında köprü; bilgisayar programı kartın içine bunun üzerinden yükler (Windows’ta sürücü gerekebilir)',
   Y1: '12 MHz kristal · CH340G’nin saati',
   Y2: '16 MHz kristal · ATmega328P’nin saati: delay() ve millis() buna göre sayar',
-  U1: '5 V regülatör (AMS1117-5.0) · DC girişten gelen 7–12 V’u kartın 5 V’una indirir',
+  U1: '5 V regülatör (AMS1117-5.0) · DC girişten gelen 7-12 V’u kartın 5 V’una indirir',
   U2: '3.3 V regülatör · 3.3V pinini besler (en fazla 50 mA çekin)',
   U5: 'LM358 op-amp · USB ile DC giriş arasında güç seçer',
   C1: '47 µF kondansatör · 5 V beslemeyi düzgünleştirir',
   C2: '47 µF kondansatör · DC girişi düzgünleştirir',
   RESET: 'RESET butonu · basıp bırakınca program setup()’tan yeniden başlar',
   ICSP: 'ICSP · ATmega328P’yi programlayıcıyla doğrudan programlama pinleri (MISO, 5V, SCK, MOSI, RESET, GND)',
-  X1: 'DC güç girişi · 7–12 V adaptör (ortası +)',
+  X1: 'DC güç girişi · 7-12 V adaptör (ortası +)',
   X2: 'USB-B soketi · bilgisayara bağlanır; hem güç hem program buradan gelir',
   L: 'L LED’i · D13’e bağlı (LED_BUILTIN); Blink bunu yakar',
   TX: 'TX LED’i · kart bilgisayara seri veri gönderirken yanıp söner',
   RX: 'RX LED’i · bilgisayardan seri veri gelirken yanıp söner',
   ON: 'ON LED’i · kartta güç varken yanar',
-  IOH: 'Dişi pin soketi · dijital pinler 8–13, GND, AREF, SDA, SCL',
-  IOL: 'Dişi pin soketi · dijital pinler 0–7',
+  IOH: 'Dişi pin soketi · dijital pinler 8-13, GND, AREF, SDA, SCL',
+  IOL: 'Dişi pin soketi · dijital pinler 0-7',
   POWER: 'Dişi pin soketi · güç pinleri',
-  AD: 'Dişi pin soketi · analog girişler A0–A5',
+  AD: 'Dişi pin soketi · analog girişler A0-A5',
   extra: 'Boş lehim delikleri · başlıkların yanındaki ikinci sıra ve I²C/seri/güç pinleri; istenirse pin lehimlenir',
 }
 
@@ -71,7 +71,7 @@ function mcuPin(number) {
   const along = (((number - 1) % 8) - 3.5) * 0.8
   const reach = 4.6
   // Seen from above, numbered counter-clockwise from the corner nearest the
-  // power header on the far side: +x side, then +y, −x, −y.
+  // power header on the far side: +x side, then +y, -x, -y.
   return [
     [x + reach, y + along],
     [x - along, y + reach],
@@ -194,7 +194,7 @@ function drawCloneTop(scale, bump) {
   const xtal = [mcuPin(7), mcuPin(8)]
   route([xtal[0], [52.4, 25.4], [53.2, 25.4]], 0.25)
   route([xtal[1], [52.4, 27.8], [58, 27.8]], 0.25)
-  route([[16.4, 33.5], [12, 33.5], [8, 36], [3.8, 36]], 0.4) // USB D+ / D−
+  route([[16.4, 33.5], [12, 33.5], [8, 36], [3.8, 36]], 0.4) // USB D+ / D-
   route([[16.4, 34.4], [12.6, 34.4], [8.6, 37.6], [3.8, 37.6]], 0.4)
   route([[18.5, 33.5], [18.5, 39.4]], 0.3)
   route([[23.5, 33.5], [23.5, 39.4]], 0.3)

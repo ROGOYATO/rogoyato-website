@@ -86,7 +86,7 @@ function load() {
 }
 
 // One attempt's score: its time if finished within the limit, limit +
-// limit × (1 − progress) if not, null while it is not entered (or invalid).
+// limit × (1 - progress) if not, null while it is not entered (or invalid).
 function attemptScore(attempt, limit) {
   if (attempt.status === 'dnf') return { value: limit + limit * (1 - attempt.progress), text: `bitiremedi, %${number(attempt.progress * 100)}` }
   if (attempt.status !== 'finished') return null
@@ -238,7 +238,7 @@ export default function ScoreCalculator({ limit }) {
                       className={`rounded-md border px-2 py-1.5 text-left ${i === attemptIndex ? 'border-slate-900 ring-1 ring-slate-900 dark:border-white dark:ring-white' : 'border-slate-300 dark:border-white/15'}`}
                     >
                       <span className="block text-xs text-slate-500 dark:text-slate-400">{i + 1}. deneme{best ? ' ★' : ''}</span>
-                      <span className="block font-semibold text-slate-900 dark:text-white">{score ? `${number(score.value)} sn` : '—'}</span>
+                      <span className="block font-semibold text-slate-900 dark:text-white">{score ? `${number(score.value)} sn` : '-'}</span>
                     </button>
                   )
                 })}
@@ -267,7 +267,7 @@ export default function ScoreCalculator({ limit }) {
                 <label className="block">
                   <span className="font-semibold text-slate-900 dark:text-white">İlerleme: %{number(attempt.progress * 100)}</span>
                   <span className="block text-slate-500 dark:text-slate-400">
-                    {number((attempt.progress * track.length) / 100, 2)} m / {number(track.length / 100, 2)} m · {limit} + {limit} × (1 − {number(attempt.progress, 3)}) = {number(limit + limit * (1 - attempt.progress))} sn
+                    {number((attempt.progress * track.length) / 100, 2)} m / {number(track.length / 100, 2)} m · {limit} + {limit} × (1 - {number(attempt.progress, 3)}) = {number(limit + limit * (1 - attempt.progress))} sn
                   </span>
                   <input type="range" min="0" max="0.999" step="0.001" value={attempt.progress} onChange={(event) => setAttempt({ progress: Number(event.target.value) })} className="mt-2 w-full accent-teal-700" />
                 </label>

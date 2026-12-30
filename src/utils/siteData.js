@@ -38,7 +38,7 @@ export const events = [
     ],
     agenda: [
       'Yarış gününe kadar: Robotların hazırlanması (katılımcıların kendi zamanında)',
-      '28 Kasım 10:00–14:45: Teknik danışma; pistler kurulduktan sonra deneme sürüşleri',
+      '28 Kasım 10:00-14:45: Teknik danışma; pistler kurulduktan sonra deneme sürüşleri',
       '28 Kasım 15:00: Sıralama turları',
       'Sonuçların açıklanması ve ödül töreni',
     ],
@@ -54,14 +54,14 @@ export const events = [
     id: 'arduino-egitimi-2026-guz',
     title: 'Arduino Eğitimi',
     type: 'Eğitim',
-    date: '24 Ekim – 21 Kasım 2026',
+    date: '24 Ekim - 21 Kasım 2026',
     location: 'TOBB ETÜ, TM 218',
     status: 'closed',
     requiresApplication: false,
     summary:
       'Dört hafta boyunca cumartesi günleri, Arduino’yu hiç bilmeyenlerin ilk koddan iki motorlu robot kontrolüne kadar ilerlediği uygulamalı eğitim.',
     body: [
-      '2026 Güz döneminde dört hafta süren Arduino Eğitimi’nde katılımcılar her cumartesi 14:45–16:45 arasında TM 218’de bir araya geldi.',
+      '2026 Güz döneminde dört hafta süren Arduino Eğitimi’nde katılımcılar her cumartesi 14:45-16:45 arasında TM 218’de bir araya geldi.',
       'Eğitimde Arduino IDE kurulumu ve ilk programlardan başlanarak breadboard devreleri, dijital ve analog girişler, PWM, HC-SR04, LDR, DHT11 ve KH-09 sensörleri, SG90 servo ve L298N ile iki DC motorun kontrolü uygulamalı olarak işlendi.',
       'Katılımcılar dersler arasında sitemizdeki tarayıcı tabanlı Arduino simülatörüyle pratik yaptı. Eğitimin ardından 28 Kasım’da Çizgi İzleyen Robot Yarışması yapıldı.',
     ],
@@ -126,14 +126,14 @@ export const events = [
     id: 'cs-girlies-november-hackathon-2025',
     title: 'CS Girlies November Hackathon 2025',
     type: 'Hackathon',
-    date: '14–16 Kasım 2025',
+    date: '14-16 Kasım 2025',
     location: 'TOBB ETÜ, TM107',
     status: 'closed',
     requiresApplication: false,
     summary:
       'CS Girlies’in düzenlediği, “Building Fun Learning Tools for Students” temalı November Hackathon 2025’e TOBB ETÜ’de ev sahipliği yaptık; katılımcılar üç gün boyunca TM107’de fikir geliştirdi, tasarladı ve kod yazdı.',
     body: [
-      'CS Girlies’in düzenlediği November Hackathon 2025’in TOBB ETÜ’deki buluşmasına TOBB ETÜ ROGOYATO olarak ev sahipliği yaptık: organizatörlerle görüşerek etkinliği okulumuza getirdik, salonu ve çalışma ortamını sağladık. 14–16 Kasım 2025 tarihlerinde TM107’de gerçekleşen etkinliğin teması “Building Fun Learning Tools for Students” idi; katılımcılar üç gün boyunca öğrenciler için eğlenceli öğrenme araçları üzerine fikir geliştirdi, tasarladı ve kod yazdı.',
+      'CS Girlies’in düzenlediği November Hackathon 2025’in TOBB ETÜ’deki buluşmasına TOBB ETÜ ROGOYATO olarak ev sahipliği yaptık: organizatörlerle görüşerek etkinliği okulumuza getirdik, salonu ve çalışma ortamını sağladık. 14-16 Kasım 2025 tarihlerinde TM107’de gerçekleşen etkinliğin teması “Building Fun Learning Tools for Students” idi; katılımcılar üç gün boyunca öğrenciler için eğlenceli öğrenme araçları üzerine fikir geliştirdi, tasarladı ve kod yazdı.',
       'Kendi takımıyla gelenlerin yanı sıra bireysel başvuranları da uygun ekiplerle eşleştirdik; yazılımcı, tasarımcı ve fikir üreticisi farklı profilleri aynı masada buluşturduk.',
       'Hackathon boyunca hem bolca eğlenildi hem de kod yazıldı. Katılan herkese teşekkür ederiz; sonraki hackathonlarda görüşmek üzere!',
     ],

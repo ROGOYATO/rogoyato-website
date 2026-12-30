@@ -4,39 +4,40 @@ export const arduinoTraining = {
   summary: 'Dört haftalık bireysel Arduino eğitimi.',
   facts: [
     { label: 'Ders günü', value: 'Cumartesi' },
-    { label: 'Ders saati', value: '14:45–16:45' },
+    { label: 'Ders saati', value: '14:45-16:45' },
     { label: 'Ders konumu', value: 'TM 218' },
     { label: 'Program', value: '4 hafta' },
     { label: 'Çalışma biçimi', value: 'Bireysel' },
   ],
   dailyFlow: [
-    { time: '14:45–15:40', label: '1. ders' },
-    { time: '15:40–15:55', label: 'Ara' },
-    { time: '15:55–16:45', label: '2. ders' },
+    { time: '14:45-15:40', label: '1. ders' },
+    { time: '15:40-15:55', label: 'Ara' },
+    { time: '15:55-16:45', label: '2. ders' },
   ],
   outcomes: [
     'Arduino IDE kurup karta örnek ve özgün kod yükleyebilme',
     'Breadboard üzerinde temel devre kurabilme',
-    'Dijital giriş–çıkış, analog okuma ve PWM kullanabilme',
+    'Dijital giriş-çıkış, analog okuma ve PWM kullanabilme',
     'HC-SR04, LDR, DHT11 ve KH-09 gibi sensörlerden veri okuyabilme',
     'SG90 servo motoru konum kontrollü sürebilme',
     'L298N ile iki DC motorun yön ve hız kontrolünü yapabilme',
   ],
 }
 
-// The coding guide that goes with all four weeks' slides.
+// The coding guide that goes with all four weeks' slides. The PDFs' sizes
+// are as Windows shows them (1 MB = 1024 KB).
 export const arduinoCodingGuide = {
   file: 'arduino-sunumlari/kodlama-kavramlari.pdf',
   title: 'Arduino kodlama kavramları',
-  info: '25 konu · 62 sayfa · PDF · 0,3 MB',
+  info: '25 konu · 62 sayfa · PDF · 321 KB',
 }
 
 export const arduinoWeeks = [
   {
     week: 1,
-    slides: { file: 'arduino-sunumlari/hafta-1.pdf', title: '1. hafta ders sunumu', info: '37 slayt · PDF · 3 MB' },
+    slides: { file: 'arduino-sunumlari/hafta-1.pdf', title: '1. hafta ders sunumu', info: '37 slayt · PDF · 2,9 MB' },
     title: 'Arduino ile ilk devre',
-    goal: 'Arduino IDE’yi kurup karta kod yükleme, LED ve butonla ilk giriş–çıkış devresini çalıştırma.',
+    goal: 'Arduino IDE’yi kurup karta kod yükleme, LED ve butonla ilk giriş-çıkış devresini çalıştırma.',
     lessons: [
       [
         'Mikrodenetleyici nedir? Girdi, işleme, çıktı',
@@ -60,13 +61,13 @@ export const arduinoWeeks = [
   },
   {
     week: 2,
-    slides: { file: 'arduino-sunumlari/hafta-2.pdf', title: '2. hafta ders sunumu', info: '36 slayt · PDF · 0,7 MB' },
+    slides: { file: 'arduino-sunumlari/hafta-2.pdf', title: '2. hafta ders sunumu', info: '36 slayt · PDF · 654 KB' },
     title: 'Analog veri ve sensörler',
     goal: 'Değişen gerilimi sayıya çevirme, sensör verisini Seri Monitör’de izleme ve koşula göre tepki üretme.',
     lessons: [
       [
         'Dijital ve analog sinyal farkı',
-        'analogRead ve 0–1023 aralığı',
+        'analogRead ve 0-1023 aralığı',
         'Seri Monitör: Serial.begin, print ve println',
         'PWM, görev döngüsü ve analogWrite',
         'Uygulama: potansiyometre ile LED parlaklığı (map)',
@@ -75,7 +76,7 @@ export const arduinoWeeks = [
         'Gerilim bölücü ve LDR ile gece lambası',
         'HC-SR04 ile mesafe ölçümü',
         'DHT11 kütüphanesiyle sıcaklık ve nem',
-        'Eşik değeri ve if–else',
+        'Eşik değeri ve if-else',
         'Uygulama: 15 cm’den yakın engelde buzzer uyarısı',
       ],
     ],
@@ -86,13 +87,13 @@ export const arduinoWeeks = [
   },
   {
     week: 3,
-    slides: { file: 'arduino-sunumlari/hafta-3.pdf', title: '3. hafta ders sunumu', info: '43 slayt · PDF · 0,9 MB' },
+    slides: { file: 'arduino-sunumlari/hafta-3.pdf', title: '3. hafta ders sunumu', info: '43 slayt · PDF · 853 KB' },
     title: 'Mesafe, sıcaklık ve hareket',
     goal: 'Mesafe, sıcaklık ve nem ölçümüyle karar verme, servo sürme ve KH-09 ile çizgiyi algılama.',
     lessons: [
       [
         'HC-SR04 ile mesafe ölçümü',
-        'Eşik değeri ve if–else ile karar verme',
+        'Eşik değeri ve if-else ile karar verme',
         'Uygulama: mesafeye göre buzzer uyarısı',
         'DHT11 ile sıcaklık, nem ve hatalı okuma kontrolü',
       ],
@@ -112,7 +113,7 @@ export const arduinoWeeks = [
   },
   {
     week: 4,
-    slides: { file: 'arduino-sunumlari/hafta-4.pdf', title: '4. hafta ders sunumu', info: '24 slayt · PDF · 3 MB' },
+    slides: { file: 'arduino-sunumlari/hafta-4.pdf', title: '4. hafta ders sunumu', info: '24 slayt · PDF · 2,8 MB' },
     title: 'Kızılötesi sensörden motor kontrolüne',
     goal: 'KH-09’u test etme, L298N ile iki DC motorun yönünü ve hızını kontrol etme. Robot şasisi bu hafta monte edilmez.',
     lessons: [

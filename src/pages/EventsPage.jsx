@@ -40,7 +40,7 @@ function normalizeText(value) {
     .replace('ç', 'c')
 }
 
-// "11 Ekim 2025", "14–16 Kasım 2025" or "24 Ekim – 21 Kasım 2026": a range
+// "11 Ekim 2025", "14-16 Kasım 2025" or "24 Ekim - 21 Kasım 2026": a range
 // counts by its last day.
 function parseTurkishDate(dateText) {
   if (!dateText) {

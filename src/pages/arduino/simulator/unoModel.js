@@ -56,7 +56,7 @@ const PART_INFO = {
   U3: 'ATmega16U2 · USB ile seri port arasında köprü; bilgisayar programı kartın içine bunun üzerinden yükler',
   Y1: '16 MHz kristal · ATmega16U2’nin saati',
   Y2: '16 MHz rezonatör · ATmega328P’nin saati: delay() ve millis() buna göre sayar',
-  U1: '5 V regülatör (NCP1117) · DC girişten gelen 7–12 V’u kartın 5 V’una indirir',
+  U1: '5 V regülatör (NCP1117) · DC girişten gelen 7-12 V’u kartın 5 V’una indirir',
   U2: '3.3 V regülatör (LP2985) · 3.3V pinini besler (en fazla 50 mA çekin)',
   U5: 'LMV358 op-amp · USB ile DC giriş arasında güç seçer ve L LED’ini sürer',
   T1: 'FDN340P MOSFET · DC girişte güç varken USB’nin 5 V’unu keser',
@@ -68,7 +68,7 @@ const PART_INFO = {
   ICSP: 'ICSP · ATmega328P’yi programlayıcıyla doğrudan programlama pinleri (MISO, 5V, SCK, MOSI, RESET, GND)',
   ICSP1: 'ICSP · ATmega16U2’nin programlama pinleri',
   JP2: 'JP2 · ATmega16U2’nin boş kalan pinleri (lehimlenmemiş)',
-  X1: 'DC güç girişi · 7–12 V adaptör (ortası +)',
+  X1: 'DC güç girişi · 7-12 V adaptör (ortası +)',
   X2: 'USB-B soketi · bilgisayara bağlanır; hem güç hem program buradan gelir',
   L: 'L LED’i · D13’e bağlı (LED_BUILTIN); Blink bunu yakar',
   TX: 'TX LED’i · kart bilgisayara seri veri gönderirken yanıp söner',
@@ -86,10 +86,10 @@ const PART_INFO = {
   RN4: 'Direnç dizisi (4 × 1 kΩ)',
   D2: 'Diyot · 5 V hattını korur',
   D3: 'Diyot · ATmega16U2’nin reset hattını korur',
-  IOH: 'Dişi pin soketi · dijital pinler 8–13, GND, AREF, SDA, SCL',
-  IOL: 'Dişi pin soketi · dijital pinler 0–7',
+  IOH: 'Dişi pin soketi · dijital pinler 8-13, GND, AREF, SDA, SCL',
+  IOL: 'Dişi pin soketi · dijital pinler 0-7',
   POWER: 'Dişi pin soketi · güç pinleri',
-  AD: 'Dişi pin soketi · analog girişler A0–A5',
+  AD: 'Dişi pin soketi · analog girişler A0-A5',
 }
 const infoFor = (element) =>
   PART_INFO[element.name] ??
@@ -320,7 +320,7 @@ function drawBoardTop(scale, bump) {
 
 // ---------------------------------------------------------------------------
 // The parts, each built around its own origin (centimetres; its x along the
-// footprint's x, its z = −footprint y) and then put where the CAD file says.
+// footprint's x, its z = -footprint y) and then put where the CAD file says.
 
 export const tin = () => metal('#d5d8db', 0.32)
 export const plastic = (color, roughness = 0.5) => mat(color, { roughness })
