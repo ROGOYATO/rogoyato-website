@@ -63,7 +63,7 @@ export const events = [
     body: [
       '2026 Güz döneminde dört hafta süren Arduino Eğitimi’nde katılımcılar her cumartesi 14:45–16:45 arasında TM 218’de bir araya geldi.',
       'Eğitimde Arduino IDE kurulumu ve ilk programlardan başlanarak breadboard devreleri, dijital ve analog girişler, PWM, HC-SR04, LDR, DHT11 ve KH-09 sensörleri, SG90 servo ve L298N ile iki DC motorun kontrolü uygulamalı olarak işlendi.',
-      'Katılımcılar dersler arasında sitemizdeki tarayıcı tabanlı Arduino simülatörüyle pratik yaptı. Eğitimin ardından katılımcılar Çizgi İzleyen Robot Yarışması’nda öğrendiklerini sınıyor.',
+      'Katılımcılar dersler arasında sitemizdeki tarayıcı tabanlı Arduino simülatörüyle pratik yaptı. Eğitimin ardından 28 Kasım’da Çizgi İzleyen Robot Yarışması yapıldı.',
     ],
     coverImage: 'events/2026-10-24-arduino-egitimi/cover.webp',
     galleryImages: [
@@ -75,13 +75,13 @@ export const events = [
       'events/2026-10-24-arduino-egitimi/gallery-07.webp',
     ],
     agenda: [
-      '1. hafta: Kurulum, Arduino temelleri ve temel elektronik',
-      '2. hafta: Analog girişler, PWM ve temel sensörler',
-      '3. hafta: Servo, yardımcı bileşenler ve kontrol mantığı',
-      '4. hafta: L298N ve DC motor kontrolü',
+      '1. hafta: Arduino ile ilk devre',
+      '2. hafta: Analog veri ve sensörler',
+      '3. hafta: Mesafe, sıcaklık ve hareket',
+      '4. hafta: Kızılötesi sensörden motor kontrolüne',
     ],
     notes: [
-      'Eğitim içerikleri, malzeme listesi ve simülatör Arduino Eğitimi sayfasında açık.',
+      'Ders sunumları, kodlama rehberi, malzeme listesi ve simülatör Arduino Eğitimi sayfasında açık.',
     ],
     link: { to: '/arduino', label: 'Arduino Eğitimi sayfası' },
     applicationDeadline: null,

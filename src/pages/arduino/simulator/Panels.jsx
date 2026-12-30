@@ -25,10 +25,7 @@ import {
 } from '../../../utils/avrSim/catalog'
 import { useDockPanel } from './dockLayout'
 
-// titleLang: an English title ("Serial Monitor") is upper-cased with an
-// English I, not the Turkish İ.
-// In a dock (Dock.jsx) the card gets a grip to move it and folds shut.
-export function PanelCard({ title, titleLang, actions, children, className = '' }) {
+export function PanelCard({ title, actions, children, className = '' }) {
   const dock = useDockPanel()
   const folded = Boolean(dock?.collapsed)
   return (
@@ -53,7 +50,7 @@ export function PanelCard({ title, titleLang, actions, children, className = '' 
                 <GripVertical size={14} />
               </button>
             ) : null}
-            <h3 lang={titleLang} className="font-code text-xs font-semibold uppercase tracking-[0.12em] text-teal-700 dark:text-teal-300">
+            <h3 className="font-code text-xs font-semibold uppercase tracking-[0.12em] text-teal-700 dark:text-teal-300">
               {dock ? (
                 <button type="button" onClick={dock.toggle} aria-expanded={!folded} className="cursor-pointer uppercase tracking-[0.12em]">
                   {title}
@@ -567,7 +564,7 @@ export function UnoInspector({ running, locked, board, power, onBoard, onPower, 
         <legend className="mb-1.5 text-sm text-slate-600 dark:text-slate-300">Güç ve yükleme</legend>
         <div className="space-y-2">
           {[
-            ['usb', 'USB kablosu', 'Bilgisayara bağlar: kartı 5 V ile besler, kodu yükler, Serial Monitor bunun üzerinden çalışır.'],
+            ['usb', 'USB kablosu', 'Bilgisayara bağlar: kartı 5 V ile besler, kodu yükler, Seri Monitör bunun üzerinden çalışır.'],
             ['battery', '9V pil (DC jak)', 'Bilgisayarsız çalıştırır: VIN ≈ 9 V, kart kendi 5 V’unu üretir. Karta en son yüklenen program çalışır.'],
           ].map(([which, title, note]) => (
             <div key={which} className="flex items-start justify-between gap-3 rounded-md border border-slate-200 px-2.5 py-2 dark:border-white/10">
@@ -589,7 +586,7 @@ export function UnoInspector({ running, locked, board, power, onBoard, onPower, 
             {power.usb
               ? 'Kart USB’den besleniyor; kod yüklenebilir.'
               : power.battery
-                ? 'Kart 9V pilden besleniyor. Kod yüklemek ve Serial Monitor için USB kablosunu takın.'
+                ? 'Kart 9V pilden besleniyor. Kod yüklemek ve Seri Monitör için USB kablosunu takın.'
                 : 'Kartta güç yok: ON LED’i sönük, program çalışmaz.'}{' '}
             Takılı olanı 3B görünümde fişine tıklayarak da çıkarabilirsiniz.
           </p>
@@ -857,8 +854,7 @@ export function SerialMonitor({ text, running, baud, offline = false, source = n
   }
   return (
     <PanelCard
-      title={['Serial Monitor', source, baud && `${baud} baud`].filter(Boolean).join(' · ')}
-      titleLang="en"
+      title={['Seri Monitör', source, baud && `${baud} baud`].filter(Boolean).join(' · ')}
       actions={
         <div className="flex items-center gap-3">
           {connect ? (
@@ -874,14 +870,14 @@ export function SerialMonitor({ text, running, baud, offline = false, source = n
             <input type="checkbox" checked={follow} onChange={(event) => setFollow(event.target.checked)} className="accent-teal-600" />
             kaydır
           </label>
-          <button type="button" onClick={onClear} title="Temizle" aria-label="Serial Monitor'ü temizle" className="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300">
+          <button type="button" onClick={onClear} title="Temizle" aria-label="Seri Monitör'ü temizle" className="text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300">
             <Eraser size={15} />
           </button>
         </div>
       }
     >
       <pre ref={outputRef} className="font-code h-40 overflow-auto whitespace-pre-wrap rounded-md bg-slate-950 p-3 text-xs leading-relaxed text-emerald-300">
-        {offline ? 'USB kablosu takılı değil: Serial Monitor bilgisayarla karta USB üzerinden konuşur.' : text || (running ? '' : (idle ?? 'Program çalışınca Serial.print çıktıları burada görünür.'))}
+        {offline ? 'USB kablosu takılı değil: Seri Monitör bilgisayarla karta USB üzerinden konuşur.' : text || (running ? '' : (idle ?? 'Program çalışınca Serial.print çıktıları burada görünür.'))}
       </pre>
       <form onSubmit={send} className="mt-2 flex gap-2">
         <input

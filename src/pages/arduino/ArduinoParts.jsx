@@ -1,4 +1,4 @@
-import { ChevronRight, ExternalLink } from 'lucide-react'
+import { ChevronRight, ExternalLink, FileText } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export function Panel({ className = '', children }) {
@@ -69,5 +69,26 @@ export function Breadcrumb({ current }) {
       <ChevronRight size={13} />
       <span>{current}</span>
     </nav>
+  )
+}
+
+// A PDF from the training: { file, title, info }. Opens in a new tab.
+export function PdfLink({ pdf }) {
+  return (
+    <a
+      href={`${import.meta.env.BASE_URL}${pdf.file}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex min-w-0 items-center gap-4 rounded-xl border border-slate-300/80 bg-white/95 p-4 transition hover:border-teal-600 dark:border-teal-300/15 dark:bg-[#0f1d1f]/95 dark:hover:border-teal-400"
+    >
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-white dark:bg-teal-400 dark:text-teal-950">
+        <FileText size={22} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold text-slate-900 dark:text-white">{pdf.title}</span>
+        <span className="font-code block text-xs text-slate-500 dark:text-slate-400">{pdf.info}</span>
+      </span>
+      <ExternalLink size={16} className="shrink-0 text-teal-600 dark:text-teal-300" aria-hidden="true" />
+    </a>
   )
 }

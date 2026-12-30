@@ -182,7 +182,7 @@ export async function uploadToBoard(port, hex, onProgress = () => {}) {
       try {
         await link.open(baud)
       } catch {
-        throw new UploadError('Port açılamadı. Başka bir program (ör. Arduino IDE’nin Serial Monitor’ü) kullanıyor olabilir; onu kapatıp tekrar deneyin.')
+        throw new UploadError('Port açılamadı. Başka bir program (ör. Arduino IDE’nin Seri Monitör’ü) kullanıyor olabilir; onu kapatıp tekrar deneyin.')
       }
       synced = await enterBootloader(link)
       if (synced) break

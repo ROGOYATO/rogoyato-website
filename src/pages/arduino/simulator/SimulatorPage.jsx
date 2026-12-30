@@ -41,7 +41,7 @@ import useSimulator from './useSimulator'
 const STORAGE_KEY = 'rogoyato-sim-project-v3'
 const TARGET_KEY = 'rogoyato-sim-hedef'
 const OLD_STORAGE_KEYS = ['rogoyato-sim-project-v1', 'rogoyato-sim-project-v2']
-const WEEK_LABELS = { 1: '1. hafta', 2: '2. hafta', 3: '3. hafta', 4: '4. hafta', 5: 'Yarışma', 0: 'Serbest' }
+const WEEK_LABELS = { 1: '1. hafta', 2: '2. hafta', 3: '3. hafta', 4: '4. hafta', 5: 'Yarışma', 6: 'Ek uygulama', 0: 'Serbest' }
 const clone = (value) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value)))
 const CAR_EXAMPLE = EXAMPLES.find((example) => example.mode === 'car')
 
@@ -932,7 +932,7 @@ export default function SimulatorPage() {
               onChange={(event) => chooseExample(event.target.value)}
               className="font-code w-full min-w-0 rounded-md border border-slate-300 bg-white px-2 py-2 text-sm dark:border-white/15 dark:bg-[#0b1517] dark:text-slate-100 sm:w-auto sm:min-w-[16rem]"
             >
-              {[1, 2, 3, 4, 5, 0].map((week) => (
+              {[1, 2, 3, 4, 5, 6, 0].map((week) => (
                 <optgroup key={week} label={WEEK_LABELS[week]}>
                   {EXAMPLES.filter((item) => item.week === week).map((item) => (
                     <option key={item.id} value={item.id}>

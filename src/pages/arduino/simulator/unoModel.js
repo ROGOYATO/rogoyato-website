@@ -74,7 +74,7 @@ const PART_INFO = {
   TX: 'TX LED’i · kart bilgisayara seri veri gönderirken yanıp söner',
   RX: 'RX LED’i · bilgisayardan seri veri gelirken yanıp söner',
   ON: 'ON LED’i · kartta güç varken yanar',
-  'RESET-EN': 'RESET-EN köprüsü · kesilirse kart, Serial Monitor açılınca kendini resetlemez',
+  'RESET-EN': 'RESET-EN köprüsü · kesilirse kart, Seri Monitör açılınca kendini resetlemez',
   GROUND: 'GROUND köprüsü · USB soketinin gövdesini GND’ye bağlar',
   Z1: 'Varistör · USB veri hattını statik elektriğe karşı korur',
   Z2: 'Varistör · USB veri hattını statik elektriğe karşı korur',
