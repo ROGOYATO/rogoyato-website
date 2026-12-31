@@ -1,6 +1,6 @@
 import { ExternalLink } from 'lucide-react'
 import { arduinoMaterials } from '../../utils/arduinoTraining'
-import { Breadcrumb, Bullets, Label, Panel, ShopLink } from './ArduinoParts'
+import { Bullets, Label, Panel, ShopLink } from './ArduinoParts'
 
 function KitLink({ href, children }) {
   return (
@@ -19,8 +19,6 @@ function KitLink({ href, children }) {
 export default function ArduinoMaterialsPage() {
   return (
     <div className="space-y-6">
-      <Breadcrumb current="Malzemeler" />
-
       <header>
         <Label>Öğrenci başına donanım</Label>
         <h1 className="mt-1 font-hero text-3xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-4xl sm:leading-10">Malzeme listesi</h1>
