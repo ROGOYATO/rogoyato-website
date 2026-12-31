@@ -20,7 +20,7 @@ export default function ArduinoPages() {
               end={end}
               className={({ isActive }) =>
                 [
-                  'whitespace-nowrap rounded-full px-1.5 py-1.5 text-[0.72rem] transition min-[420px]:px-2.5 sm:px-3.5 sm:text-sm',
+                  'whitespace-nowrap rounded-full px-1 py-1.5 text-[0.68rem] transition min-[380px]:px-1.5 min-[380px]:text-[0.72rem] min-[420px]:px-2 sm:px-3.5 sm:text-sm',
                   isActive
                     ? 'bg-teal-700 text-white dark:bg-teal-400 dark:text-teal-950'
                     : 'text-slate-600 hover:bg-teal-50 hover:text-teal-800 dark:text-slate-300 dark:hover:bg-teal-400/10 dark:hover:text-teal-200',
