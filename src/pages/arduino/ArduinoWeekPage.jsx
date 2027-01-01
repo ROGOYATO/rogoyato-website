@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, Cpu, Target, Trophy } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { arduinoCodingGuide, arduinoWeeks } from '../../utils/arduinoTraining'
-import { Breadcrumb, Bullets, Chips, Label, Panel, PdfLink } from './ArduinoParts'
+import { Bullets, Chips, Label, Panel, PdfLink } from './ArduinoParts'
 
 export default function ArduinoWeekPage() {
   const { week: weekParam } = useParams()
@@ -17,24 +17,6 @@ export default function ArduinoWeekPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumb current={`${week.week}. hafta`} />
-
-      <div className="flex flex-wrap gap-2">
-        {arduinoWeeks.map((item) => (
-          <Link
-            key={item.week}
-            to={`/arduino/hafta/${item.week}`}
-            className={`font-code rounded-md border px-3 py-1.5 text-sm transition ${
-              item.week === week.week
-                ? 'border-teal-700 bg-teal-700 text-white dark:border-teal-400 dark:bg-teal-400 dark:text-teal-950'
-                : 'border-slate-300 bg-white text-slate-600 hover:border-teal-600 hover:text-teal-800 dark:border-white/15 dark:bg-white/5 dark:text-slate-300 dark:hover:border-teal-400 dark:hover:text-teal-200'
-            }`}
-          >
-            {item.week}. hafta
-          </Link>
-        ))}
-      </div>
-
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <span className="font-code flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-3xl font-semibold text-white dark:bg-teal-400 dark:text-teal-950">
           {week.week}

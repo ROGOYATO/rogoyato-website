@@ -29,7 +29,7 @@ export const arduinoTraining = {
 export const arduinoCodingGuide = {
   file: 'arduino-sunumlari/kodlama-kavramlari.pdf',
   title: 'Arduino kodlama kavramları',
-  info: '25 konu · 62 sayfa · PDF · 321 KB',
+  info: '25 konu · 62 sayfa · PDF · 324 KB',
 }
 
 export const arduinoWeeks = [
@@ -61,7 +61,7 @@ export const arduinoWeeks = [
   },
   {
     week: 2,
-    slides: { file: 'arduino-sunumlari/hafta-2.pdf', title: '2. hafta ders sunumu', info: '36 slayt · PDF · 654 KB' },
+    slides: { file: 'arduino-sunumlari/hafta-2.pdf', title: '2. hafta ders sunumu', info: '36 slayt · PDF · 657 KB' },
     title: 'Analog veri ve sensörler',
     goal: 'Değişen gerilimi sayıya çevirme, sensör verisini Seri Monitör’de izleme ve koşula göre tepki üretme.',
     lessons: [
@@ -87,7 +87,7 @@ export const arduinoWeeks = [
   },
   {
     week: 3,
-    slides: { file: 'arduino-sunumlari/hafta-3.pdf', title: '3. hafta ders sunumu', info: '43 slayt · PDF · 853 KB' },
+    slides: { file: 'arduino-sunumlari/hafta-3.pdf', title: '3. hafta ders sunumu', info: '43 slayt · PDF · 856 KB' },
     title: 'Mesafe, sıcaklık ve hareket',
     goal: 'Mesafe, sıcaklık ve nem ölçümüyle karar verme, servo sürme ve KH-09 ile çizgiyi algılama.',
     lessons: [

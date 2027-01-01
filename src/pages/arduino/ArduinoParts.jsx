@@ -1,5 +1,4 @@
-import { ChevronRight, ExternalLink, FileText } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ExternalLink, FileText } from 'lucide-react'
 
 export function Panel({ className = '', children }) {
   return (
@@ -57,18 +56,6 @@ export function Chips({ items }) {
         </li>
       ))}
     </ul>
-  )
-}
-
-export function Breadcrumb({ current }) {
-  return (
-    <nav aria-label="Konum" className="font-code flex flex-wrap items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
-      <Link to="/arduino" className="text-teal-700 hover:underline dark:text-teal-300">
-        Arduino Eğitimi
-      </Link>
-      <ChevronRight size={13} />
-      <span>{current}</span>
-    </nav>
   )
 }
 

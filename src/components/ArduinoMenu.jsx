@@ -1,6 +1,5 @@
-import { ChevronDown } from 'lucide-react'
-import { useEffect, useId, useRef, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { arduinoWeeks } from '../utils/arduinoTraining'
 import { navItemClass } from '../utils/navItemClass'
 
@@ -12,60 +11,26 @@ const itemClass = ({ isActive }) =>
       : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white',
   ].join(' ')
 
-// "Arduino Eğitimi" in the main menu: the training's pages in a list that
-// opens under it, by hovering with a mouse, by a tap or from the keyboard.
+// "Arduino Eğitimi" in the main menu leads to the programme. For a mouse
+// the training's pages also show in a list under it; everyone else has the
+// bar on the pages themselves (ArduinoPages.jsx).
 export default function ArduinoMenu() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
-  const root = useRef(null)
-  const listId = useId()
   const active = (pathname === '/arduino' || pathname.startsWith('/arduino/')) && pathname !== '/arduino/simulator'
-
-  useEffect(() => {
-    if (!open) return undefined
-    const onPointerDown = (event) => {
-      if (!root.current?.contains(event.target)) setOpen(false)
-    }
-    const onKeyDown = (event) => {
-      if (event.key !== 'Escape') return
-      setOpen(false)
-      root.current?.querySelector('button')?.focus()
-    }
-    document.addEventListener('pointerdown', onPointerDown)
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown)
-      document.removeEventListener('keydown', onKeyDown)
-    }
-  }, [open])
-
   const close = () => setOpen(false)
 
   return (
-    // On phones the list spans the header; on wider screens it hangs under
-    // its own button.
     <div
-      ref={root}
-      className="sm:relative"
+      className="relative"
       onPointerEnter={(event) => event.pointerType === 'mouse' && setOpen(true)}
-      onPointerLeave={(event) => event.pointerType === 'mouse' && setOpen(false)}
-      onBlur={(event) => {
-        if (event.relatedTarget && !root.current?.contains(event.relatedTarget)) setOpen(false)
-      }}
+      onPointerLeave={(event) => event.pointerType === 'mouse' && close()}
     >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={listId}
-        // The mouse has opened it already by hovering.
-        onClick={(event) => setOpen((was) => event.nativeEvent.pointerType === 'mouse' || !was)}
-        className={`inline-flex items-center gap-1 ${navItemClass(active)}`}
-      >
+      <Link to="/arduino" onClick={close} aria-current={active ? 'page' : undefined} className={`block ${navItemClass(active)}`}>
         Arduino Eğitimi
-        <ChevronDown size={15} aria-hidden="true" className={`transition ${open ? 'rotate-180' : ''}`} />
-      </button>
+      </Link>
       {open ? (
-        <div id={listId} className="absolute inset-x-4 top-full z-40 pt-1 sm:inset-x-auto sm:left-1/2 sm:w-80 sm:-translate-x-1/2">
+        <div className="absolute left-1/2 top-full z-40 w-80 -translate-x-1/2 pt-1">
           <div className="rounded-2xl border border-slate-200 bg-white p-2 text-left text-sm shadow-xl dark:border-white/10 dark:bg-zinc-900">
             <NavLink to="/arduino" end onClick={close} className={itemClass}>
               Program
